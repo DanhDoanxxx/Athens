@@ -7869,7 +7869,9 @@ NGUYÊN TẮC BẮT BUỘC:
     const ThinkingCardEngine = typeof window.ATHENS_CREATE_THINKING_CARD_ENGINE === 'function'
       ? window.ATHENS_CREATE_THINKING_CARD_ENGINE({
           $, openModal, closeModal, showQuickToast, state,
-          getElenchusSession, evaluateElenchusThinking, diagLog
+          getElenchusSession, evaluateElenchusThinking,
+          getCodexData: () => codexData,
+          diagLog
         })
       : { bindEvents() {} };
 

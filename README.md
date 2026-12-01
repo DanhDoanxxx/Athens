@@ -25,7 +25,7 @@
 - `src/engine/cloud_backend.js` — Động cơ Supabase Auth (RBAC), Cloud Sync OCC & sao lưu JSON v2.
 - `src/engine/multi_device_sync.js` — Định danh thiết bị, kiểm soát phiên bản nguyên tử (OCC), phát hiện xung đột theo `version`/`updated_at`, hủy/lập lịch Tự động đồng bộ (Auto-Sync) và gộp thông minh theo từng trường (Smart Field-Level Merge) khi 2 thiết bị xung đột.
 - `src/app.js` — Động cơ chính (phân tích cấu trúc lập luận & ngụy biện cấu trúc, đánh giá phản ví dụ, Đảo Vai nhận diện ngữ cảnh, kiểm chứng AI đối chiếu nguồn độc lập, Thẻ Tư Duy PNG, Cloud Sync & JSON Backup `athens-backup-v2`).
-- `sw.js` — Service Worker (`athens-399-pwa-v21`) lưu cache toàn bộ module trong `src/` + Google Fonts, hỗ trợ timeout điều hướng 5 giây, fallback offline 503 an toàn và chỉ dọn cache cùng tiền tố `athens-399-pwa-`.
+- `sw.js` — Service Worker (`athens-399-pwa-v22`) lưu cache toàn bộ module trong `src/` + Google Fonts, hỗ trợ timeout điều hướng 5 giây, fallback offline 503 an toàn và chỉ dọn cache cùng tiền tố `athens-399-pwa-`.
 - `supabase_schema.sql` — Schema PostgreSQL + chính sách **Row Level Security (RLS)** chuẩn cho `profiles` và `user_progress`, kèm hàm RPC nguyên tử `upsert_user_progress_atomic` (OCC + `FOR UPDATE` + chống xung đột ghi lần đầu).
 - `tests/core.test.mjs` — Bộ kiểm thử tự động độc lập cho toàn bộ chức năng lõi (chạy bằng `node tests/core.test.mjs`, không cần `npm install`).
 - `.github/workflows/ci.yml` — Quy trình GitHub Actions CI kiểm tra cú pháp JS, tính toàn vẹn `manifest.webmanifest` và chạy toàn bộ bộ kiểm thử tự động.

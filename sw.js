@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'athens-399-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v21`;
+const CACHE_NAME = `${CACHE_PREFIX}v22`;
 const FONT_CACHE_NAME = `${CACHE_PREFIX}fonts-v1`;
 const APP_SHELL = [
   './',

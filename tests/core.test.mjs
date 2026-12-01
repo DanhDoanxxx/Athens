@@ -70,11 +70,11 @@ await test('Cú pháp JS hợp lệ cho toàn bộ module trong src/ và sw.js',
 });
 
 // 2. Service Worker v5 cô lập cache theo tiền tố và precache đủ module
-await test('Service Worker v21 chỉ xóa cache cùng tiền tố, giữ cache Google Fonts và precache đủ module tách mới', async () => {
+await test('Service Worker v22 chỉ xóa cache cùng tiền tố, giữ cache Google Fonts và precache đủ module tách mới', async () => {
   const listeners = {};
   const deleted = [];
   const cachedUrls = [];
-  const mockKeys = ['athens-399-pwa-v15', 'athens-399-pwa-v16', 'athens-399-pwa-v21', 'athens-399-pwa-fonts-v1', 'other-app-v1'];
+  const mockKeys = ['athens-399-pwa-v15', 'athens-399-pwa-v16', 'athens-399-pwa-v22', 'athens-399-pwa-fonts-v1', 'other-app-v1'];
   const sandbox = {
     self: {
       addEventListener: (ev, fn) => { listeners[ev] = fn; },
@@ -350,7 +350,7 @@ await test('Phương án 2: Cloud Sync dùng server updated_at, logout thu hồi
   assert(allAppModulesJs.includes('isAutoSync: true'), 'Auto-Sync chưa truyền cờ isAutoSync');
   assert(allAppModulesJs.includes('btn-st-case-elenchus'), 'Thiếu nút chuyển sang Phòng Elenchus từ vụ án tương tác');
   assert(allAppModulesJs.includes('starterCounterexample'), 'Chưa hiển thị gợi ý phản ví dụ starterCounterexample');
-  assert(swCode.includes('fonts.googleapis.com') && swCode.includes('athens-399-pwa-') && swCode.includes('v21'), 'sw.js v21 chưa cache Google Fonts');
+  assert(swCode.includes('fonts.googleapis.com') && swCode.includes('athens-399-pwa-') && swCode.includes('v22'), 'sw.js v22 chưa cache Google Fonts');
 
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifest.orientation, 'any');
@@ -796,8 +796,8 @@ await test('Phương án 1 (Bảo mật, Tải trang & SEO): CSP script-src self
   assert(scriptTags.every((tag) => /\bdefer\b/i.test(tag)), 'Tất cả thẻ <script> phải có thuộc tính defer');
 });
 
-// 26. Phương án 1: Kiểm tra khởi tạo 3 engine tách mới & độ phủ 100% precache trong SW v21
-await test('Phương án 1 (Tách module & SW v21): 3 factory engine hợp lệ & SW precache đủ 100% tài sản index.html', () => {
+// 26. Phương án 1: Kiểm tra khởi tạo 3 engine tách mới & độ phủ 100% precache trong SW v22
+await test('Phương án 1 (Tách module & SW v22): 3 factory engine hợp lệ & SW precache đủ 100% tài sản index.html', () => {
   const factorySandbox = { window: {}, Object, Array, String, Number, Boolean, Date, Math, Set, RegExp, URL, JSON };
   factorySandbox.globalThis = factorySandbox.window;
   [thinkingCardPath, pwaEnginePath, cloudBackendPath].forEach((fp) => {
@@ -810,7 +810,7 @@ await test('Phương án 1 (Tách module & SW v21): 3 factory engine hợp lệ 
   const htmlAssets = [...htmlText.matchAll(/(?:src|href)=["'](\.\/src\/[^"']+)["']/g)].map((m) => m[1]);
   assert(htmlAssets.length >= 15);
   for (const asset of htmlAssets) {
-    assert(swCode.includes(`'${asset}'`), `sw.js v21 thiếu precache cho tài sản trong index.html: ${asset}`);
+    assert(swCode.includes(`'${asset}'`), `sw.js v22 thiếu precache cho tài sản trong index.html: ${asset}`);
   }
 });
 
@@ -1083,6 +1083,7 @@ await test('Khởi chạy thực tế (Runtime Boot): src/app.js boot sạch 0 l
   assert(win.ATHENS_GET_STAGE_BG('stoa').includes('<svg'), 'getStageBG phải trả về SVG bối cảnh');
   assert(win.ATHENS_RENDER_CHAR_SVG('socrates', 'calm').includes('<svg'), 'renderCharSVG phải trả về SVG nhân vật');
   assert(!fs.readFileSync(cssPath, 'utf8').includes('body{font-family:Georgia,serif;max-width:780px'), 'athens.css không được chứa đoạn CSS in ấn đè body max-width:780px / Georgia');
+  assert(!fs.readFileSync(thinkingCardPath, 'utf8').includes('Georgia'), 'thinking_card.js không được dùng font Georgia gây nhảy dấu tiếng Việt trên Windows');
 });
 
 console.log(`\nALL ${passed} TESTS PASSED ACROSS STAGES 1–4!`);

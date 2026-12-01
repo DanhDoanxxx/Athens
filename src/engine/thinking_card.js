@@ -14,6 +14,7 @@
       state,
       getElenchusSession,
       evaluateElenchusThinking,
+      getCodexData,
       diagLog
     } = deps;
 
@@ -82,12 +83,39 @@
       getSnapshot() {
         const sess = typeof getElenchusSession === 'function' ? getElenchusSession() : null;
         const evalReport = typeof evaluateElenchusThinking === 'function' ? evaluateElenchusThinking(sess) : null;
-        const codexKeys = typeof codexData === 'object' && codexData ? Object.keys(codexData) : [];
-        const codexCount = codexKeys.filter(k => codexData[k] && codexData[k].unlocked).length;
-        const codexTotal = codexKeys.length || 32;
+        const liveCodex = typeof getCodexData === 'function'
+          ? getCodexData()
+          : (typeof global !== 'undefined' && global.ATHENS_INITIAL_CODEX ? global.ATHENS_INITIAL_CODEX : {});
+        const codexKeys = liveCodex && typeof liveCodex === 'object' ? Object.keys(liveCodex) : [];
+        const codexCount = codexKeys.filter(k => liveCodex[k] && liveCodex[k].unlocked).length;
+        const codexTotal = codexKeys.length || 40;
         const log = Array.isArray(state.elenchusLog) ? state.elenchusLog : [];
         const completedSteps = evalReport ? evalReport.completedStepsCount : 0;
-        const dims = evalReport ? evalReport.dimensions : {};
+        let dims = evalReport && evalReport.dimensions ? Object.assign({}, evalReport.dimensions) : {};
+        const hasRealEvalDims = Object.values(dims).some(d => d && d.status && d.status !== 'not_assessed');
+        if (!hasRealEvalDims) {
+          // 1) Ưu tiên lấy mốc đánh giá 7 chiều gần nhất trong Hồ sơ Tiến bộ (Timeline) nếu có
+          const tl = typeof global !== 'undefined' && global.ATHENS_PROGRESS_TIMELINE;
+          const hist = tl && typeof tl.getHistory === 'function' ? tl.getHistory() : [];
+          const latest = hist.length ? hist[hist.length - 1] : null;
+          if (latest && latest.dimensions) {
+            dims = Object.assign({}, latest.dimensions);
+          } else if (log.length > 0) {
+            // 2) Suy luận định tính từ hành trình 5 Hồi đã hoàn thành (không để toàn bộ "Chưa mở")
+            const aporiaN = log.filter(x => x.mode === 'aporia').length;
+            const refineN = log.filter(x => x.mode === 'refine').length;
+            const counterN = log.filter(x => x.mode === 'counter').length;
+            dims = {
+              clarity: { status: log.length >= 4 ? 'strong' : 'developing' },
+              precision: { status: refineN >= 2 ? 'strong' : (log.length >= 2 ? 'developing' : 'not_assessed') },
+              assumptions: { status: log.length >= 3 ? 'developing' : 'not_assessed' },
+              evidence: { status: codexCount >= 18 ? 'strong' : (codexCount >= 12 ? 'developing' : 'not_assessed') },
+              counterargument: { status: (counterN + refineN) >= 3 ? 'strong' : (log.length >= 2 ? 'developing' : 'not_assessed') },
+              logic: { status: log.length >= 5 ? 'strong' : (log.length >= 2 ? 'developing' : 'not_assessed') },
+              revision: { status: (refineN + aporiaN) >= 2 ? 'strong' : (log.length >= 1 ? 'developing' : 'not_assessed') }
+            };
+          }
+        }
 
         // Determine archetype qualitatively (no fake numerical scores)
         const aporiaCount = log.filter(x => x.mode === 'aporia').length;
@@ -283,12 +311,12 @@
 
         ctx.textAlign = 'center';
         ctx.fillStyle = pal.gold;
-        ctx.font = `700 ${isStory ? 24 : 19}px Georgia, "Times New Roman", serif`;
+        ctx.font = `700 ${isStory ? 24 : 19}px "Noto Serif", "Times New Roman", serif`;
         ctx.fillText('ATHENS STUDIO · 399 TCN', W / 2, y);
 
         y += isStory ? 48 : 38;
         ctx.fillStyle = pal.textMain;
-        ctx.font = `700 ${isStory ? 44 : 34}px Georgia, "Times New Roman", serif`;
+        ctx.font = `700 ${isStory ? 44 : 34}px "Noto Serif", "Times New Roman", serif`;
         ctx.fillText('THẺ TƯ DUY SOCRATIC', W / 2, y);
 
         // Author & Date pill
@@ -315,17 +343,17 @@
         ctx.fillText('PHONG CÁCH TỰ VẤN HIỆN TẠI', W / 2, y + (isStory ? 42 : 31));
 
         ctx.fillStyle = pal.gold;
-        ctx.font = `700 ${isStory ? 38 : 30}px Georgia, "Times New Roman", serif`;
+        ctx.font = `700 ${isStory ? 38 : 30}px "Noto Serif", "Times New Roman", serif`;
         ctx.fillText(snap.archetype, W / 2, y + (isStory ? 92 : 68));
 
         ctx.fillStyle = pal.textSub;
-        ctx.font = `italic ${isStory ? 22 : 17}px Georgia, "Times New Roman", serif`;
+        ctx.font = `italic ${isStory ? 22 : 17}px "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif`;
         ctx.fillText(snap.archetypeSub, W / 2, y + (isStory ? 128 : 94));
 
         // 5. Featured Quote / Thesis Card
         y += archBoxH + (isStory ? 36 : 22);
         const quoteFontSize = isStory ? 31 : 24;
-        ctx.font = `italic ${quoteFontSize}px Georgia, "Times New Roman", serif`;
+        ctx.font = `italic ${quoteFontSize}px "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif`;
         const qLines = this.wrapLines(ctx, customQuote, boxW - 88, isStory ? 5 : 3);
         const lineH = isStory ? 44 : 33;
         const quoteBoxH = Math.max(isStory ? 220 : 140, qLines.length * lineH + (isStory ? 92 : 64));
@@ -340,14 +368,14 @@
         // Decorative opening quote mark
         ctx.fillStyle = pal.gold;
         ctx.globalAlpha = 0.25;
-        ctx.font = `700 ${isStory ? 96 : 72}px Georgia, serif`;
+        ctx.font = `700 ${isStory ? 96 : 72}px "Noto Serif", "Times New Roman", serif`;
         ctx.textAlign = 'left';
         ctx.fillText('“', boxX + 24, y + (isStory ? 76 : 56));
         ctx.globalAlpha = 1;
 
         ctx.textAlign = 'center';
         ctx.fillStyle = pal.textMain;
-        ctx.font = `italic ${quoteFontSize}px Georgia, "Times New Roman", serif`;
+        ctx.font = `italic ${quoteFontSize}px "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif`;
         const qStartY = y + (quoteBoxH - (qLines.length - 1) * lineH) / 2 + 8;
         qLines.forEach((ln, idx) => {
           ctx.fillText(ln, W / 2, qStartY + idx * lineH);
@@ -360,7 +388,7 @@
         const statW = (boxW - gap * 2) / 3;
         const stats = [
           { label: 'CODEX SỬ LIỆU', val: `${snap.codexCount}/${snap.codexTotal}`, sub: 'Mục từ đã mở' },
-          { label: 'KỊCH BẢN 5 HỒI', val: `${snap.journeyCount}`, sub: 'Nút thắt đã qua' },
+          { label: 'KỊCH BẢN 5 HỒI', val: `${snap.journeyCount}/7`, sub: 'Nút thắt đã qua' },
           { label: 'ELENCHUS', val: `${snap.completedSteps}/7`, sub: 'Bước truy vấn' }
         ];
         stats.forEach((st, i) => {
@@ -378,7 +406,7 @@
           ctx.fillText(st.label, sx + statW / 2, y + (isStory ? 34 : 25));
 
           ctx.fillStyle = pal.textMain;
-          ctx.font = `700 ${isStory ? 42 : 32}px Georgia, serif`;
+          ctx.font = `700 ${isStory ? 42 : 32}px "Noto Serif", "Times New Roman", serif`;
           ctx.fillText(st.val, sx + statW / 2, y + (isStory ? 82 : 60));
 
           ctx.fillStyle = pal.textSub;
@@ -472,7 +500,7 @@
         // 8. Footer Branding
         ctx.textAlign = 'center';
         ctx.fillStyle = pal.gold;
-        ctx.font = `700 ${isStory ? 22 : 17}px Georgia, "Times New Roman", serif`;
+        ctx.font = `700 ${isStory ? 22 : 17}px "Noto Serif", "Times New Roman", serif`;
         ctx.fillText('ATHENS 5.1 · Academic Integrity Edition', W / 2, H - pad - (isStory ? 92 : 66));
 
         ctx.fillStyle = pal.textSub;
