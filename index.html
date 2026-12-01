@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="Ứng dụng PWA đối thoại triết học Socratic (399 TCN), phương pháp chất vấn Elenchus 3/7 bước, Chế độ Đảo Vai, 43 nguồn sử liệu đối chiếu và đánh giá tư duy 7 chiều — hoạt động hoàn toàn ngoại tuyến." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https: http://localhost:* http://127.0.0.1:* data: blob:; media-src 'self' blob: data: https:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="ATHENS Studio · 399 TCN — Đối Thoại Socratic &amp; Vụ Án Tư Duy" />
+  <meta property="og:description" content="Thực hành chất vấn Socratic Elenchus 7 bước, Chế độ Đảo Vai, đối chiếu 43 nguồn sử liệu và theo dõi tiến bộ tư duy 7 chiều (Offline-first PWA)." />
+  <!-- Thay example.github.io/athens-399 bằng tên miền GitHub Pages thực tế của bạn khi triển khai -->
+  <meta property="og:image" content="https://danhdoanxxx.github.io/Athens/ATHENS_GitHub_Pages_PWA_OpenLearning_Complete_v2/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ATHENS Studio · 399 TCN — Đối Thoại Socratic" />
+  <meta name="twitter:description" content="Ứng dụng PWA thực hành tư duy phản biện Socratic, Elenchus 7 bước và đối chiếu sử liệu minh bạch." />
+  <meta name="twitter:image" content="https://danhdoanxxx.github.io/Athens/ATHENS_GitHub_Pages_PWA_OpenLearning_Complete_v2/og-card.png" />
+  <title>ATHENS Studio — Thư Viện Vụ Án Tư Duy &amp; Đối Thoại Socratic</title>
+  <meta name="theme-color" content="#0b0e17" />
+  <meta name="apple-mobile-web-app-title" content="ATHENS 399" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e17'/%3E%3Cpolygon points='10,27 32,14 54,27' fill='%23e5c166'/%3E%3Crect x='12' y='28' width='40' height='4' fill='%23f8e4a8'/%3E%3Crect x='15' y='33' width='4' height='15' fill='%23e5c166'/%3E%3Crect x='24' y='33' width='4' height='15' fill='%23e5c166'/%3E%3Crect x='36' y='33' width='4' height='15' fill='%23e5c166'/%3E%3Crect x='45' y='33' width='4' height='15' fill='%23e5c166'/%3E%3Crect x='10' y='49' width='44' height='4' fill='%23b58627'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/css/athens.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+</head>
+<body class="bg-[#0b0e17] text-[#f7f3e8] antialiased selection:bg-[#d4af37]/40">
+  <a href="#studio-hub-shell" id="skip-to-content" class="skip-to-content">Chuyển thẳng tới nội dung chính</a>
+
+  <!-- ==================== 0. ATHENS STUDIO HUB (HỢP NHẤT THƯ VIỆN + SOCRATES 5.1 + B2B) ==================== -->
+  <section id="studio-hub-shell" tabindex="-1" class="fixed inset-0 h-[100dvh] w-full layer-studio-hub bg-[#0b0e17] flex flex-col overflow-hidden">
+    <header class="flex-shrink-0 bg-[#0d1220]/96 border-b border-[#d4af37]/30 safe-top-pad safe-x-pad">
+      <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#e6c36a] to-[#a67c26] text-[#0b0e17] font-bold flex items-center justify-center text-lg shadow">🏛️</span>
+          <div>
+            <div class="font-cinzel font-bold text-base sm:text-lg leading-none text-[#f3d98b]">ATHENS STUDIO</div>
+            <div class="text-[10.5px] text-slate-400">Thư viện Vụ án Tư duy &amp; Đối thoại Socratic</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-studio-theme" title="Đổi bảng màu cổ điển (Đêm Acropolis / Gốm Đỏ Attic / Giấy Cói)" class="touch-btn px-2.5 rounded-xl bg-[#141c2f] hover:bg-[#1f2a44] border border-[#d4af37]/40 text-[#f3d98b] text-xs font-semibold cursor-pointer flex items-center gap-1">
+            <span class="theme-icon">🌙</span><span class="theme-label hidden sm:inline">Acropolis</span>
+          </button>
+          <button type="button" id="btn-studio-pwa" title="Cài ATHENS 399 như ứng dụng gốc (chạy Offline)" class="touch-btn px-2.5 rounded-xl bg-emerald-950/65 hover:bg-emerald-900/75 border border-emerald-400/50 text-emerald-200 text-xs font-semibold flex items-center gap-1 cursor-pointer">
+            <span>📲</span><span class="hidden sm:inline">Cài App</span>
+          </button>
+          <button type="button" id="btn-studio-account" title="Tài khoản Cloud (Supabase RLS) &amp; Sao lưu JSON Offline" class="overlay-hidden touch-btn px-2.5 rounded-xl bg-sky-950/65 hover:bg-sky-900/75 border border-sky-400/50 text-sky-200 text-xs font-semibold flex items-center gap-1 cursor-pointer">
+            <span id="account-btn-icon">🔐</span><span id="account-btn-label" class="hidden sm:inline">Cloud</span>
+          </button>
+          <span class="px-2.5 py-1 rounded-full bg-[#141c2f] border border-[#d4af37]/35 text-[11px] font-semibold text-[#f3d98b]">📚 Thư viện</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 min-h-0 ios-scroll custom-scroll px-4 py-5 safe-bottom-pad">
+      <div class="max-w-6xl mx-auto space-y-5">
+
+        <!-- STUDIO TAB 1: LIBRARY -->
+        <div id="studio-panel-library" class="space-y-5">
+          <div class="rounded-2xl bg-gradient-to-br from-[#141c2f] via-[#121829] to-[#0b0e17] border border-[#d4af37]/45 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/45 text-emerald-200 text-[11px] font-semibold">
+                ● Vụ án #1 đã tích hợp hoàn chỉnh · ATHENS 5.1 Deep Narrative
+              </div>
+              <h1 class="font-cinzel text-2xl sm:text-3xl font-bold text-[#f7f3e8]">Thư Viện Vụ Án Tư Duy &amp; Đối Thoại Sử Liệu</h1>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Chọn một vụ án kinh điển để bước vào trải nghiệm đối thoại minh bạch sử liệu, thực hành Elenchus 3/7 bước, Chế độ Đảo Vai và xuất Hồ sơ Lập luận 7 chiều.
+              </p>
+            </div>
+            <button type="button" id="btn-studio-open-socrates-hero" class="touch-btn px-5 py-3 rounded-xl bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] font-bold text-xs sm:text-sm shadow-lg hover:brightness-105 cursor-pointer flex-shrink-0">
+              ▶ Vào Vụ án Socrates (5.1)
+            </button>
+          </div>
+
+                    <!-- Phương án 3: Lộ trình nhập môn 30 giây cho người tự học mới -->
+          <div id="studio-onboarding-banner" class="overlay-hidden rounded-2xl bg-[#10182b] border border-cyan-400/35 p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">🌱 Lần đầu ghé Athens? Lối vào nhanh trong 30 giây</div>
+                <p class="text-xs text-slate-300 mt-0.5">Chọn một lối vào phù hợp với thời gian của bạn — mọi tiến trình tự lưu ngay trên trình duyệt:</p>
+              </div>
+              <button type="button" id="btn-onboard-dismiss" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer flex-shrink-0">✕ Ẩn hướng dẫn</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" id="btn-onboard-socrates" class="p-2.5 rounded-xl bg-[#161f36] hover:bg-[#1f2c4a] border border-[#d4af37]/40 text-left cursor-pointer">
+                <div class="text-xs font-bold text-[#f3d98b]">🏛️ 1. Phiên tòa Socrates (5 phút)</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">Trải nghiệm đối thoại sử liệu 399 TCN theo từng hồi.</div>
+              </button>
+              <button type="button" id="btn-onboard-galileo" class="p-2.5 rounded-xl bg-[#161f36] hover:bg-[#1f2c4a] border border-emerald-400/40 text-left cursor-pointer">
+                <div class="text-xs font-bold text-emerald-200">⚖️ 2. Vụ án ngắn 3 vòng</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">Thử thách nhanh Galileo 1633, Antigone hoặc Đạo đức AI.</div>
+              </button>
+              <button type="button" id="btn-onboard-elenchus" class="p-2.5 rounded-xl bg-[#161f36] hover:bg-[#1f2c4a] border border-sky-400/40 text-left cursor-pointer">
+                <div class="text-xs font-bold text-sky-200">⚡ 3. Phòng Elenchus 7 bước</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">Tự nêu luận đề bất kỳ và nhận đánh giá tư duy 7 chiều.</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="studio-case-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <!-- Galileo 1633 Interactive Mini-Case -->
+          <div id="studio-galileo-stage" class="overlay-hidden rounded-2xl bg-[#121829] border-2 border-[#d4af37]/70 p-5 space-y-4 shadow-2xl">
+            <div class="flex items-start justify-between gap-3 flex-wrap border-b border-white/10 pb-3">
+              <div>
+                <div class="text-[10.5px] uppercase tracking-widest text-amber-300 font-bold">Bản Chơi Thử Mùa 2 · Minh Bạch Sử Liệu</div>
+                <h2 class="font-cinzel text-lg sm:text-2xl font-bold text-[#f3d98b]">Vụ Án Galileo Galilei (Rome · 22/06/1633)</h2>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  <span class="acad-badge lbl-fact">[FACT]</span>
+                  <span class="acad-badge lbl-primary">[PRIMARY SOURCE]</span>
+                  <span class="acad-badge lbl-interp">[INTERPRETATION]</span>
+                  <span class="acad-badge lbl-disputed">[DISPUTED]</span>
+                </div>
+              </div>
+              <button type="button" id="btn-studio-close-galileo" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-slate-200 cursor-pointer">✕ Đóng bản thử</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div class="lg:col-span-2 space-y-3">
+                <div id="studio-galileo-prompt" class="p-4 rounded-xl bg-[#0b0e17] border border-[#d4af37]/40 space-y-2"></div>
+                <div id="studio-galileo-counter" class="overlay-hidden p-4 rounded-xl bg-rose-950/45 border border-rose-400/50 space-y-1.5 text-xs sm:text-sm"></div>
+                <div id="studio-galileo-verdict" class="overlay-hidden p-4 rounded-xl bg-emerald-950/35 border border-emerald-400/50 space-y-2 text-xs sm:text-sm"></div>
+                <div id="studio-galileo-choices" class="space-y-2"></div>
+              </div>
+              <aside class="p-4 rounded-xl bg-[#0b0e17] border border-cyan-400/35 space-y-2 text-xs">
+                <div class="font-bold text-cyan-300 uppercase text-[11px]">📚 Hồ Sơ Nguồn Kiểm Chứng</div>
+                <p class="text-slate-300 leading-relaxed"><span class="acad-badge lbl-fact">[FACT]</span> Tháng 2/1632 in <em>Dialogue</em> tại Florence; ngày 22/06/1633 tại Rome Galileo bị buộc đọc lời từ bỏ thuyết nhật tâm và quản thúc tại Arcetri.</p>
+                <p class="text-slate-300 leading-relaxed"><span class="acad-badge lbl-disputed">[DISPUTED]</span> Câu <em>“Eppur si muove”</em> chỉ xuất hiện hơn 100 năm sau, không có trong biên bản 1633.</p>
+                <div class="pt-2 border-t border-white/10 space-y-1.5 text-[11px]">
+                  <a href="https://sourcebooks.web.fordham.edu/mod/galileo-tuscany.asp" target="_blank" rel="noopener noreferrer" class="block text-cyan-300 hover:underline">🔗 [1615] Letter to Grand Duchess Christina (Fordham)</a>
+                  <a href="https://openlibrary.org/works/OL15659546W/Dialogo_dei_massimi_sistemi?edition=dialogueconcerni0000gali_z9e2" target="_blank" rel="noopener noreferrer" class="block text-cyan-300 hover:underline">🔗 [1632] Dialogue — Stillman Drake trans. (Open Library)</a>
+                  <a href="https://sourcebooks.web.fordham.edu/mod/1630galileo.asp" target="_blank" rel="noopener noreferrer" class="block text-cyan-300 hover:underline">🔗 [1633] Bản án &amp; Lời từ bỏ 22/06/1633 (Fordham)</a>
+                  <a href="https://hti.osu.edu/sites/hti.osu.edu/files/1633-indictment-of-galileo.pdf" target="_blank" rel="noopener noreferrer" class="block text-cyan-300 hover:underline">🔗 [1633] Indictment &amp; Abjuration PDF (Ohio State Univ.)</a>
+                  <a href="https://plato.stanford.edu/entries/galileo/" target="_blank" rel="noopener noreferrer" class="block text-cyan-300 hover:underline">🔗 Stanford Encyclopedia of Philosophy — Galileo</a>
+                  <div class="pt-1 text-[10px] text-slate-400">Ấn bản chuẩn: A. Favaro (<em>Edizione Nazionale</em>) · M. Finocchiaro (1989) · S. Drake (UC Press).</div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- GIAI ĐOẠN 4: KHO TÌNH HUỐNG TƯ DUY ĐA LĨNH VỰC -->
+          <section id="studio-scenarios-section" class="rounded-2xl bg-[#101626] border border-sky-400/35 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.18em] text-sky-300 font-bold">Kho Tình Huống Tư Duy · Thực Hành Elenchus</div>
+                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-[#f7f3e8]">🧠 Luyện Phản Biện Theo Chủ Đề Đương Đại &amp; Kinh Điển</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div id="studio-scenario-filters" class="flex flex-wrap gap-1.5"></div>
+                <button type="button" id="btn-custom-debate-open" class="touch-btn px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-100 text-[11px] font-semibold cursor-pointer">📋 Dán tranh luận ngoài đời</button>
+              </div>
+            </div>
+            <div id="studio-scenario-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </section>
+
+          <!-- GIAI ĐOẠN 4: HỒ SƠ TIẾN BỘ THEO THỜI GIAN -->
+          <section id="studio-timeline-section" class="rounded-2xl bg-[#101626] border border-emerald-400/35 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.18em] text-emerald-300 font-bold">Hồ Sơ Tiến Bộ Theo Thời Gian · 7 Chiều Tư Duy</div>
+                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-[#f7f3e8]">📈 Theo Dõi Sự Trưởng Thành Lập Luận Qua Các Phiên</h2>
+              </div>
+              <button type="button" id="btn-timeline-record-now" class="touch-btn px-3.5 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer flex-shrink-0">＋ Lưu mốc đánh giá hiện tại</button>
+            </div>
+            <div id="studio-timeline-summary" class="p-3 rounded-xl bg-[#0b0e17] border border-white/10 text-xs text-slate-300 leading-relaxed"></div>
+            <div id="studio-timeline-list" class="space-y-2"></div>
+            <div id="studio-micro-drills-box" class="pt-3 border-t border-white/10 space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.18em] text-amber-300 font-bold">Luyện Nhanh 2 Phút · 14 Bài Tập 7 Chiều (SRS)</div>
+                  <div class="text-xs text-slate-300">Chọn nhanh 1 bài tập ngắn để rèn đúng chiều tư duy bạn muốn nâng cao.</div>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <label for="micro-drill-dim-select" class="sr-only">Chọn chiều tư duy</label>
+                  <select id="micro-drill-dim-select" class="rounded-lg bg-[#0b0e17] border border-white/20 px-2.5 py-1.5 text-xs text-slate-200 focus:border-[#d4af37] focus:outline-none">
+                    <option value="all">Tất cả 7 chiều (14 bài)</option>
+                    <option value="clarity">1. Độ rõ ràng</option>
+                    <option value="logicalValidity">2. Hợp lệ logic</option>
+                    <option value="evidenceQuality">3. Chất lượng chứng cứ</option>
+                    <option value="counterargument">4. Phản biện &amp; Phản ví dụ</option>
+                    <option value="conceptualPrecision">5. Chính xác khái niệm</option>
+                    <option value="epistemicCalibration">6. Hiệu chỉnh niềm tin</option>
+                    <option value="intellectualRevision">7. Sửa đổi nhận thức</option>
+                  </select>
+                  <button type="button" id="btn-micro-drill-next" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-100 text-xs font-semibold cursor-pointer">🎲 Đổi bài</button>
+                </div>
+              </div>
+              <div id="micro-drill-card" class="p-3.5 rounded-xl bg-[#0b0e17] border border-amber-400/30 space-y-2">
+                <div id="micro-drill-badge" class="text-[10px] font-bold uppercase tracking-wider text-amber-300"></div>
+                <p id="micro-drill-prompt" class="text-xs sm:text-sm text-[#f7f3e8] leading-relaxed"></p>
+                <p id="micro-drill-hint" class="text-[11px] text-slate-400 italic"></p>
+                <label for="micro-drill-input" class="sr-only">Câu trả lời luyện nhanh 2 phút</label>
+                <textarea id="micro-drill-input" rows="2" placeholder="Viết nhanh câu trả lời 1–3 câu của bạn rồi bấm đối chiếu gợi ý mẫu..." class="w-full rounded-lg bg-[#121829] border border-white/15 px-3 py-2 text-xs text-white focus:border-[#d4af37] focus:outline-none"></textarea>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span id="micro-drill-feedback" class="text-[11px] text-emerald-300"></span>
+                  <button type="button" id="btn-micro-drill-reveal" class="px-3 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">✓ Đối chiếu gợi ý mẫu</button>
+                </div>
+                <div id="micro-drill-sample" class="overlay-hidden p-2.5 rounded-lg bg-emerald-950/45 border border-emerald-400/35 text-xs text-emerald-100 leading-relaxed"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 1. MÀN HÌNH MỞ ĐẦU: TOÀN CẢNH ATHENS 399 TCN ==================== -->
+  <section id="title-screen" class="fixed inset-0 layer-title flex flex-col justify-end overflow-hidden bg-[#0b0e17]">
+    <div class="absolute inset-0 w-full h-full z-0" aria-hidden="true">
+      <svg class="w-full h-full object-cover" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="dawnSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#11233e"/><stop offset="38%" stop-color="#2c4f73"/>
+            <stop offset="72%" stop-color="#c97d52"/><stop offset="100%" stop-color="#f2cd8c"/>
+          </linearGradient>
+          <radialGradient id="sunG" cx="75%" cy="29%" r="32%">
+            <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.92"/>
+            <stop offset="45%" stop-color="#f8cb79" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#e38d58" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="820" fill="url(#dawnSky)"/>
+        <circle cx="1080" cy="240" r="290" fill="url(#sunG)"/>
+        <circle cx="1080" cy="240" r="40" fill="#fffbe8" opacity="0.9"/>
+        <!-- Dãy núi & Biển Aegean -->
+        <path d="M0 515 Q240 420 520 465 Q860 395 1180 455 L1440 480 L1440 620 L0 620 Z" fill="#3a465e" opacity="0.6"/>
+        <path d="M960 515 L1440 505 L1440 585 L940 585 Z" fill="#1d4a66" opacity="0.82"/>
+        <line x1="1020" y1="538" x2="1150" y2="538" stroke="#ffe5a3" stroke-width="2" opacity="0.6"/>
+        <!-- Đồi Acropolis -->
+        <path d="M350 565 L415 382 Q470 354 540 354 L915 350 Q985 356 1025 392 L1095 568 Z" fill="#4c3d34"/>
+        <path d="M430 372 L965 366 L975 396 L420 400 Z" fill="#826c56" opacity="0.82"/>
+        <!-- Cổng Propylaea & Tượng Athena Promachos -->
+        <g transform="translate(458, 304)" fill="#e8d4ad" stroke="#856b49" stroke-width="1">
+          <polygon points="0,20 42,4 84,20" fill="#f0dfb8"/>
+          <rect x="6" y="20" width="8" height="44"/><rect x="26" y="20" width="8" height="44"/>
+          <rect x="50" y="20" width="8" height="44"/><rect x="70" y="20" width="8" height="44"/>
+        </g>
+        <g transform="translate(556, 272)" stroke="#d4af37" stroke-width="2" fill="none">
+          <line x1="8" y1="0" x2="8" y2="94"/>
+          <circle cx="8" cy="24" r="5" fill="#d4af37"/>
+          <path d="M2 32 L14 32 L11 84 L5 84 Z" fill="#b89334"/>
+        </g>
+        <!-- Đền Parthenon -->
+        <g transform="translate(605, 224)">
+          <polygon points="0,44 150,4 300,44" fill="#f7e7c4" stroke="#8f7450" stroke-width="1.6"/>
+          <rect x="-4" y="44" width="308" height="14" fill="#ebd6ad"/>
+          <g fill="#f5e3be" stroke="#9e825a" stroke-width="1">
+            <rect x="10" y="58" width="18" height="72"/><rect x="48" y="58" width="18" height="72"/>
+            <rect x="86" y="58" width="18" height="72"/><rect x="124" y="58" width="18" height="72"/>
+            <rect x="162" y="58" width="18" height="72"/><rect x="200" y="58" width="18" height="72"/>
+            <rect x="238" y="58" width="18" height="72"/><rect x="272" y="58" width="18" height="72"/>
+          </g>
+          <rect x="-12" y="130" width="324" height="10" fill="#d9c094"/>
+        </g>
+        <!-- Hành lang Stoa & Khu dân cư mái ngói đất nung -->
+        <path d="M0 555 Q360 518 720 538 T1440 530 L1440 820 L0 820 Z" fill="#211d1c"/>
+        <g transform="translate(80, 515)" fill="#e3cfa8">
+          <polygon points="-8,18 105,0 218,18" fill="#b85a40"/>
+          <rect x="0" y="18" width="210" height="8" fill="#d9c094"/>
+          <rect x="10" y="26" width="11" height="50"/><rect x="44" y="26" width="11" height="50"/>
+          <rect x="78" y="26" width="11" height="50"/><rect x="112" y="26" width="11" height="50"/>
+          <rect x="146" y="26" width="11" height="50"/><rect x="180" y="26" width="11" height="50"/>
+        </g>
+        <g fill="#a65239" opacity="0.88">
+          <polygon points="360,552 405,534 450,552"/><polygon points="462,556 502,540 542,556"/>
+          <polygon points="880,554 925,536 970,554"/>
+        </g>
+        <!-- Rặng bách & ô-liu -->
+        <g fill="#294232">
+          <path d="M52 612 Q65 508 78 612 Z"/><path d="M312 610 Q322 520 332 610 Z"/>
+          <path d="M1225 615 Q1238 505 1251 615 Z"/><path d="M1268 618 Q1280 530 1292 618 Z"/>
+        </g>
+        <g fill="#4c6b51" opacity="0.92">
+          <ellipse cx="735" cy="585" rx="58" ry="26"/><ellipse cx="1350" cy="590" rx="64" ry="28"/>
+        </g>
+        <!-- Hạt bụi nắng nhẹ -->
+        <g fill="#fff2cc">
+          <circle class="dust-mote" cx="260" cy="340" r="2.2" style="animation-delay:0s"/>
+          <circle class="dust-mote" cx="520" cy="280" r="1.8" style="animation-delay:1.8s"/>
+          <circle class="dust-mote" cx="890" cy="310" r="2.4" style="animation-delay:3.2s"/>
+          <circle class="dust-mote" cx="1140" cy="360" r="2" style="animation-delay:0.9s"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Nút quay về Thư viện Studio góc trên trái màn hình Socrates -->
+    <div class="absolute top-0 left-0 z-20 p-3 safe-top-pad">
+      <button type="button" id="btn-back-to-studio-title" class="touch-btn px-2.5 sm:px-3 rounded-xl bg-[#0d1220]/90 hover:bg-[#1a243d] border border-[#d4af37]/50 text-[#f3d98b] text-xs font-semibold flex items-center gap-1 shadow-lg cursor-pointer">
+        <span>←</span><span class="hidden sm:inline">Thư viện </span><span>Studio</span>
+      </button>
+    </div>
+
+    <!-- Nút Chế độ hiển thị & Âm thanh nổi góc trên phải màn hình chính -->
+    <div class="absolute top-0 right-0 z-20 p-3 safe-top-pad flex items-center gap-1.5">
+      <button type="button" id="btn-title-theme" title="Đổi bảng màu cổ điển (Acropolis / Gốm Đỏ / Giấy Cói)" class="touch-btn px-2.5 rounded-xl bg-[#0d1220]/90 hover:bg-[#1a243d] border border-[#d4af37]/45 text-[#f3d98b] text-xs font-semibold flex items-center gap-1 shadow-lg cursor-pointer">
+        <span class="theme-icon">🌙</span><span class="theme-label hidden sm:inline">Acropolis</span>
+      </button>
+      <button type="button" id="btn-title-display-mode" aria-pressed="false" title="Chuyển giữa chế độ Kể chuyện (gọn mắt) và Học thuật (hiện đầy đủ 7 nhãn)" class="touch-btn px-3 rounded-xl bg-[#0d1220]/90 hover:bg-[#1a243d] border border-cyan-400/50 text-cyan-200 text-xs font-semibold flex items-center gap-1.5 shadow-lg cursor-pointer">
+        <span class="display-mode-icon">📖</span><span class="display-mode-label">Kể chuyện</span>
+      </button>
+      <button type="button" id="btn-title-audio" aria-label="Cài đặt nhạc nền" title="Nhạc nền &amp; Âm thanh" class="touch-btn px-3 rounded-xl bg-[#0d1220]/90 hover:bg-[#1a243d] border border-[#d4af37]/50 text-[#f3d98b] text-xs font-semibold flex items-center gap-1.5 shadow-lg cursor-pointer">
+        <span class="audio-status-icon">🎵</span><span class="hidden sm:inline">Nhạc nền</span>
+      </button>
+    </div>
+
+    <div class="relative z-20 w-full bg-gradient-to-t from-[#0b0e17] via-[#0b0e17]/95 to-transparent pt-12 pb-5 px-4 sm:px-8 safe-bottom-pad safe-x-pad ios-scroll max-h-[90dvh] custom-scroll">
+      <div class="max-w-4xl mx-auto text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d4af37]/55 bg-[#141c2f]/90 text-[#f3d98b] text-[10px] sm:text-xs tracking-[0.14em] uppercase mb-2">
+          🏛️ ATHENS 5.1 · Deep Narrative · 2D Portraits &amp; Hybrid Evaluator
+        </div>
+        <h1 class="font-cinzel text-3xl sm:text-5xl font-extrabold tracking-[0.09em] text-transparent bg-clip-text bg-gradient-to-b from-[#fff5cc] via-[#e2bc63] to-[#a67c26] mb-1">
+          ATHENS · 399 TCN
+        </h1>
+        <p class="font-cormorant italic text-lg sm:text-2xl text-[#f3e6cc] mb-2">
+          Phiên Tòa &amp; Đối Thoại Socrates — Di Sản Của Một Câu Hỏi
+        </p>
+        <p class="text-xs sm:text-sm text-[#cbd5e1] max-w-2xl leading-relaxed mb-3.5">
+          <em>“Con người nên sống như thế nào khi sự thật, công lý, số đông, luật pháp và sự sống xung đột với nhau?”</em>
+          Trải nghiệm 5 Hồi chính và 3 Hồi phụ (I·B, III·B, IV·B) minh bạch sử liệu, Elenchus 7 bước, Chế độ Đảo Vai &amp; Đánh giá 7 chiều.
+        </p>
+
+        <div id="title-label-legend" class="flex flex-wrap justify-center gap-1.5 mb-3.5" aria-label="Hệ thống 7 nhãn học thuật — bấm để xem giải thích">
+          <button type="button" data-inspect-label="fact" class="acad-badge lbl-fact" title="Sự kiện lịch sử có cơ sở">[FACT]</button>
+          <button type="button" data-inspect-label="primary_source" class="acad-badge lbl-primary" title="Thông tin từ văn bản cổ">[PRIMARY SOURCE]</button>
+          <button type="button" data-inspect-label="interpretation" class="acad-badge lbl-interp" title="Nhận định hoặc diễn giải học thuật">[INTERPRETATION]</button>
+          <button type="button" data-inspect-label="reconstruction" class="acad-badge lbl-recon" title="Tái dựng có căn cứ lịch sử">[RECONSTRUCTION]</button>
+          <button type="button" data-inspect-label="fiction" class="acad-badge lbl-fiction" title="Tình tiết sáng tạo phục vụ trải nghiệm">[FICTION]</button>
+          <button type="button" data-inspect-label="disputed" class="acad-badge lbl-disputed" title="Nội dung còn tranh luận học thuật">[DISPUTED]</button>
+          <button type="button" data-inspect-label="uncertain" class="acad-badge lbl-uncertain" title="Chưa đủ dữ liệu để kết luận">[UNCERTAIN]</button>
+        </div>
+
+        <div id="title-storage-alert" role="alert" class="overlay-hidden w-full max-w-2xl mb-3 px-3.5 py-2.5 rounded-xl bg-amber-950/80 border border-amber-400/65 text-left text-xs text-amber-100 flex flex-wrap items-center justify-between gap-2">
+          <span id="title-storage-alert-text" class="flex-1 min-w-[200px] leading-relaxed"></span>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button id="btn-storage-copy-raw" type="button" class="overlay-hidden px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] text-amber-200 font-semibold cursor-pointer">📋 Sao chép bản gốc</button>
+            <button id="btn-storage-recover" type="button" class="overlay-hidden px-2.5 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/60 text-[11px] text-amber-100 font-bold cursor-pointer">Khôi phục sạch</button>
+            <button id="btn-storage-alert-close" type="button" aria-label="Ẩn thông báo lưu trữ" class="px-2 py-1 rounded-lg hover:bg-white/10 text-amber-200 cursor-pointer">✕</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+          <button type="button" id="btn-resume-saved" class="overlay-hidden touch-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer">
+            <span>↺</span><span id="resume-label">Tiếp tục hành trình</span>
+          </button>
+          <button type="button" id="btn-start-new" class="touch-btn inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#c49936] via-[#e6c36a] to-[#b58627] text-[#0b0e17] font-bold text-xs sm:text-sm shadow-[0_0_25px_rgba(212,175,55,0.4)] hover:scale-[1.02] transition cursor-pointer">
+            <span>Bắt đầu hành trình</span><span>▶</span>
+          </button>
+          <button type="button" id="btn-title-ai" class="touch-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#141c2f] hover:bg-[#1e2a45] border border-sky-400/55 text-sky-200 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            <span>🧠</span><span>Elenchus 7 bước</span>
+          </button>
+          <button type="button" id="btn-title-reverse" class="touch-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-purple-950/65 hover:bg-purple-900/75 border border-purple-400/60 text-purple-200 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            <span>🎭</span><span>Chế độ Đảo Vai</span>
+          </button>
+          <button type="button" id="btn-title-codex" class="touch-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#141c2f] hover:bg-[#1e2a45] border border-[#d4af37]/50 text-[#f3d98b] font-semibold text-xs sm:text-sm transition cursor-pointer">
+            <span>📜</span><span>Codex (<span id="title-codex-count">2/32</span>)</span>
+          </button>
+          <button type="button" id="btn-title-sources" class="touch-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#141c2f] hover:bg-[#1e2a45] border border-cyan-400/50 text-cyan-200 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            <span>📚</span><span>Nguồn &amp; Sử liệu</span>
+          </button>
+          <button type="button" id="btn-title-card" class="touch-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-950/60 hover:bg-amber-900/70 border border-[#d4af37]/65 text-[#f3d98b] font-semibold text-xs sm:text-sm transition cursor-pointer">
+            <span>🖼️</span><span>Thẻ Tư Duy</span>
+          </button>
+        </div>
+
+        <div class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-left">
+          <button type="button" data-jump-act="0" class="act-jump-btn p-2.5 rounded-xl bg-[#141c2f]/92 hover:bg-[#1e2a45] border border-[#d4af37]/30 hover:border-[#d4af37]/80 transition cursor-pointer">
+            <div class="text-[10px] uppercase tracking-wider text-[#f3d98b] font-bold">Hồi I · Stoa</div>
+            <div class="font-cormorant font-bold text-sm sm:text-base">Elenchus &amp; Đức Hạnh</div>
+          </button>
+          <button type="button" data-jump-act="1" class="act-jump-btn p-2.5 rounded-xl bg-[#141c2f]/92 hover:bg-[#1e2a45] border border-amber-400/30 hover:border-amber-300/80 transition cursor-pointer">
+            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Hồi I·B · Euthyphro</div>
+            <div class="font-cormorant font-bold text-sm sm:text-base">Lòng Sùng Đạo</div>
+          </button>
+          <button type="button" data-jump-act="2" class="act-jump-btn p-2.5 rounded-xl bg-[#141c2f]/92 hover:bg-[#1e2a45] border border-[#d4af37]/30 hover:border-[#d4af37]/80 transition cursor-pointer">
+            <div class="text-[10px] uppercase tracking-wider text-[#f3d98b] font-bold">Hồi II · Heliaia</div>
+            <div class="font-cormorant font-bold text-sm sm:text-base">Đối Chất Meletus</div>
+          </button>
+          <button type="button" data-jump-act="3" class="act-jump-btn p-2.5 rounded-xl bg-[#141c2f]/92 hover:bg-[#1e2a45] border border-[#d4af37]/30 hover:border-[#d4af37]/80 transition cursor-pointer">
+            <div class="text-[10px] uppercase tracking-wider text-[#f3d98b] font-bold">Hồi III · Hoàng Hôn</div>
+            <div class="font-cormorant font-bold text-sm sm:text-base">Phán Quyết &amp; Cái Chết</div>
+          </button>
+          <button type="button" data-jump-act="4" class="act-jump-btn p-2.5 rounded-xl bg-[#141c2f]/92 hover:bg-[#1e2a45] border border-amber-400/30 hover:border-amber-300/80 transition cursor-pointer">
+            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Hồi III·B · Crito</div>
+            <div class="font-cormorant font-bold text-sm sm:text-base">Đề Nghị Vượt Ngục</div>
+          </button>
+          <button type="button" data-jump-act="5" class="act-jump-btn p-2.5 rounded-xl bg-[#141c2f]/92 hover:bg-[#1e2a45] border border-[#d4af37]/30 hover:border-[#d4af37]/80 transition cursor-pointer">
+            <div class="text-[10px] uppercase tracking-wider text-[#f3d98b] font-bold">Hồi IV · Phaedo 59b</div>
+            <div class="font-cormorant font-bold text-sm sm:text-base">Ngục Thất &amp; Hemlock</div>
+          </button>
+          <button type="button" data-jump-act="6" class="act-jump-btn p-2.5 rounded-xl bg-[#141c2f]/92 hover:bg-[#1e2a45] border border-cyan-400/35 hover:border-cyan-300/80 transition cursor-pointer">
+            <div class="text-[10px] uppercase tracking-wider text-cyan-300 font-bold">Hồi IV·B · Đối Chứng</div>
+            <div class="font-cormorant font-bold text-sm sm:text-base">Plato vs. Xenophon</div>
+          </button>
+          <button type="button" data-jump-act="7" class="act-jump-btn p-2.5 rounded-xl bg-[#141c2f]/92 hover:bg-[#1e2a45] border border-sky-400/35 hover:border-sky-300/80 transition cursor-pointer">
+            <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">Hồi V · Phần Kết</div>
+            <div class="font-cormorant font-bold text-sm sm:text-base">Di Sản Một Câu Hỏi</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. KHUNG ỨNG DỤNG CHÍNH (100dvh) ==================== -->
+  <div id="app-shell" class="overlay-hidden w-full h-[100dvh] flex flex-col overflow-hidden bg-[#0b0e17]">
+
+    <!-- TOP HUD (2 tầng gọn trên mobile, 1 hàng trên desktop — không bao giờ dồn cục) -->
+    <header class="relative layer-header w-full flex-shrink-0 bg-[#0d1220]/96 border-b border-[#d4af37]/30 safe-top-pad safe-x-pad">
+      <div class="max-w-[1400px] mx-auto px-2 sm:px-4 pb-1.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5 min-w-0 order-1">
+          <button type="button" id="btn-back-to-studio-hud" aria-label="Về Thư viện Studio" title="Về Thư viện Vụ án Studio" class="touch-btn px-2 rounded-lg bg-[#141c2f] hover:bg-[#1f2a44] border border-amber-400/45 text-[#f3d98b] text-xs font-bold cursor-pointer flex items-center justify-center flex-shrink-0">← Studio</button>
+          <button type="button" id="btn-home" aria-label="Về màn hình chính Socrates" title="Toàn cảnh Athens" class="touch-btn px-2 rounded-lg bg-[#141c2f] hover:bg-[#1f2a44] border border-[#d4af37]/35 text-[#f3d98b] cursor-pointer flex items-center justify-center flex-shrink-0">🏛️</button>
+          <span id="hud-act-title" class="hidden lg:inline font-cormorant italic text-sm text-[#f3d98b] ml-1 truncate max-w-[220px]"></span>
+        </div>
+
+        <nav aria-label="Chọn Hồi" class="order-3 md:order-2 w-full md:w-auto grid grid-cols-8 md:flex items-center gap-0.5 sm:gap-1 bg-[#141c2f] rounded-lg p-1 border border-[#d4af37]/30 text-[10.5px] sm:text-xs flex-shrink-0">
+          <button type="button" data-act-tab="0" class="act-tab text-center px-1 sm:px-2 py-1.5 rounded-md cursor-pointer">I</button>
+          <button type="button" data-act-tab="1" class="act-tab text-center px-1 sm:px-2 py-1.5 rounded-md cursor-pointer" aria-label="Hồi I·B">Ib</button>
+          <button type="button" data-act-tab="2" class="act-tab text-center px-1 sm:px-2 py-1.5 rounded-md cursor-pointer">II</button>
+          <button type="button" data-act-tab="3" class="act-tab text-center px-1 sm:px-2 py-1.5 rounded-md cursor-pointer">III</button>
+          <button type="button" data-act-tab="4" class="act-tab text-center px-1 sm:px-2 py-1.5 rounded-md cursor-pointer" aria-label="Hồi III·B">IIIb</button>
+          <button type="button" data-act-tab="5" class="act-tab text-center px-1 sm:px-2 py-1.5 rounded-md cursor-pointer">IV</button>
+          <button type="button" data-act-tab="6" class="act-tab text-center px-1 sm:px-2 py-1.5 rounded-md cursor-pointer" aria-label="Hồi IV·B Đối chứng">IVb</button>
+          <button type="button" data-act-tab="7" class="act-tab text-center px-1 sm:px-2 py-1.5 rounded-md cursor-pointer">V</button>
+        </nav>
+
+        <div class="w-full md:w-auto grid grid-cols-8 md:flex items-center gap-1 text-xs flex-shrink-0 order-2 md:order-3">
+          <button type="button" id="btn-open-ai" title="Phòng Truy Vấn Elenchus" class="min-w-0 h-9 md:h-10 px-1 sm:px-2.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/55 text-sky-200 font-semibold cursor-pointer flex items-center justify-center gap-1">
+            <span>🧠</span><span class="hidden lg:inline">Elenchus</span>
+          </button>
+          <button type="button" id="btn-open-reverse" title="Chế độ Đảo Vai" aria-label="Chế độ Đảo Vai" class="min-w-0 h-9 md:h-10 px-1 sm:px-2.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/55 text-purple-200 font-semibold cursor-pointer flex items-center justify-center gap-1">
+            <span>🎭</span><span class="hidden xl:inline">Đảo vai</span>
+          </button>
+          <button type="button" id="btn-codex" title="Bách khoa Codex" class="relative min-w-0 h-9 md:h-10 px-1 sm:px-2.5 rounded-lg bg-[#d4af37]/20 hover:bg-[#d4af37]/35 border border-[#d4af37]/55 text-[#fff4c9] font-semibold cursor-pointer flex items-center justify-center gap-1">
+            <span>📜</span><span id="codex-badge" class="absolute -top-1 -right-1 md:static px-1 rounded-full bg-[#d4af37] text-[#0b0e17] text-[9px] md:text-[10px] font-bold leading-tight">2/32</span>
+          </button>
+          <button type="button" id="btn-display-mode" aria-pressed="false" title="Chế độ Kể chuyện / Học thuật" class="min-w-0 h-9 md:h-10 px-1 sm:px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 font-semibold cursor-pointer flex items-center justify-center gap-1">
+            <span class="display-mode-icon">📖</span><span class="hidden xl:inline display-mode-label">Kể chuyện</span>
+          </button>
+          <button type="button" id="btn-sources" aria-label="Hồ sơ nguồn và nguyên tắc sử liệu" title="Hồ sơ nguồn &amp; Nguyên tắc sử liệu" class="min-w-0 h-9 md:h-10 px-1 sm:px-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/45 text-cyan-200 font-semibold cursor-pointer flex items-center justify-center gap-1">
+            <span>📚</span><span class="hidden lg:inline">Nguồn</span>
+          </button>
+          <button type="button" id="btn-chat-drawer" aria-label="Nhật ký hội thoại" title="Nhật ký hội thoại" class="min-w-0 h-9 md:h-10 px-1 sm:px-2 rounded-lg bg-[#141c2f] hover:bg-[#1f2a44] border border-[#d4af37]/30 cursor-pointer flex items-center justify-center">💬</button>
+          <button type="button" id="btn-audio-panel" aria-label="Điều khiển nhạc nền và âm thanh" title="Nhạc nền &amp; Âm thanh (Phím M)" class="min-w-0 h-9 md:h-10 px-1 sm:px-2 rounded-lg bg-[#141c2f] hover:bg-[#1f2a44] border border-[#d4af37]/45 text-[#f3d98b] cursor-pointer flex items-center justify-center">
+            <span class="audio-status-icon">🎵</span>
+          </button>
+          <button type="button" id="btn-open-reset" aria-label="Khởi động lại" title="Khởi động lại" class="min-w-0 h-9 md:h-10 px-1 sm:px-2 rounded-lg bg-[#141c2f] hover:bg-rose-950/60 border border-white/15 cursor-pointer flex items-center justify-center">↺</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SÂN KHẤU -->
+    <main id="stage-wrapper" class="relative flex-1 min-h-0 w-full overflow-hidden flex items-end justify-center bg-[#0b0e17]">
+      <!-- Thanh Mô phỏng Tâm lý Bồi thẩm viên -->
+      <div id="court-mini-hud" class="overlay-hidden absolute top-2 inset-x-2 sm:inset-x-4 layer-stage-hud flex items-start justify-between gap-2 pointer-events-none">
+        <div class="pointer-events-auto flex-1 max-w-md bg-[#0d1220]/94 border border-[#d4af37]/50 rounded-lg px-2.5 py-1.5 shadow-lg">
+          <div class="flex items-center justify-between gap-1 text-[10px] mb-1">
+            <span class="font-bold tracking-wide text-amber-300 uppercase">MÔ PHỎNG TÂM LÝ · Không phải dữ liệu lịch sử</span>
+            <button type="button" id="btn-sim-info" aria-label="Giải thích chỉ số mô phỏng" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[#f3d98b] font-bold cursor-pointer">?</button>
+          </div>
+          <div class="flex items-center justify-between text-[10px] font-semibold mb-1">
+            <span class="text-[#86efac]">Đồng tình: <span id="jury-pro-val">44%</span></span>
+            <span class="text-[#fca5a5]">Phản đối: <span id="jury-con-val">56%</span></span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[#9e332a] overflow-hidden border border-[#d4af37]/35">
+            <div id="jury-bar-fill" class="h-full bg-gradient-to-r from-[#4c7a5b] to-[#d4af37] transition-all duration-500" style="width:44%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popup giải thích chỉ số mô phỏng -->
+      <div id="sim-info-popup" class="overlay-hidden absolute top-16 left-2 sm:left-4 layer-popover max-w-sm bg-[#141c2f] border-2 border-amber-400/70 rounded-xl p-3 shadow-2xl text-xs leading-relaxed text-[#e2e8f0]">
+        <div class="flex items-center justify-between mb-1">
+          <strong class="text-amber-300">Lưu ý phương pháp luận</strong>
+          <button type="button" id="close-sim-info" aria-label="Đóng lưu ý" class="text-slate-400 hover:text-white px-2 py-1 cursor-pointer">✕</button>
+        </div>
+        <p>Các văn bản cổ (Plato, Xenophon) <strong>không ghi nhận</strong> biến thiên tâm lý bồi thẩm đoàn theo từng phút. Thanh này chỉ là mô phỏng tương tác giúp cảm nhận sức ép khán đài; số liệu lịch sử được tách riêng tại nghi thức bỏ phiếu Psephos.</p>
+      </div>
+
+      <!-- Lớp nền SVG -->
+      <div id="bg-layer" class="absolute inset-0 w-full h-full layer-bg"></div>
+
+      <!-- Container nhân vật độc lập -->
+      <div id="stage-characters" class="relative layer-characters w-full max-w-5xl mx-auto h-full flex items-end justify-between px-1 sm:px-8 pointer-events-none overflow-hidden">
+        <div id="slot-left" class="char-slot char-hidden w-[48%] sm:w-[40%] max-w-[330px] h-[78%] sm:h-[85%] flex items-end justify-center"></div>
+        <div id="slot-right" class="char-slot char-hidden w-[48%] sm:w-[40%] max-w-[330px] h-[78%] sm:h-[85%] flex items-end justify-center"></div>
+      </div>
+
+      <!-- Thẻ giải thích Từ khóa Codex -->
+      <div id="keyword-popup" class="overlay-hidden absolute top-3 left-1/2 -translate-x-1/2 layer-popover max-w-md w-[92%] bg-[#141c2f] border-2 border-[#d4af37] rounded-xl p-3.5 shadow-2xl">
+        <div class="flex items-start justify-between gap-2 mb-1.5">
+          <div class="space-y-1 min-w-0">
+            <h4 id="kw-title" class="font-cinzel font-bold text-xs sm:text-sm text-[#f3d98b]"></h4>
+            <div id="kw-badges" class="flex flex-wrap items-center gap-1"></div>
+          </div>
+          <button type="button" id="kw-close" aria-label="Đóng thẻ" class="text-slate-400 hover:text-white px-2 py-0.5 cursor-pointer flex-shrink-0">✕</button>
+        </div>
+        <p id="kw-body" class="text-xs sm:text-sm text-[#e5e9f0] leading-relaxed"></p>
+        <p id="kw-debate" class="overlay-hidden text-[11px] text-orange-200 bg-orange-950/45 border border-orange-400/40 rounded-lg px-2.5 py-1.5 mt-2 leading-relaxed"></p>
+        <div class="flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-white/10">
+          <p id="kw-cite" class="text-[11px] font-mono text-[#93c5fd] truncate"></p>
+          <button id="kw-inspect-btn" type="button" class="text-[11px] font-semibold text-[#f3d98b] hover:underline flex-shrink-0 cursor-pointer">🔎 Chi tiết nguồn</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- KHUNG HỘI THOẠI (DIALOGUE DOCK) -->
+    <section id="dialogue-dock" class="relative layer-dialogue w-full flex-shrink-0 bg-[#0d1220] shadow-[0_-12px_36px_rgba(0,0,0,0.85)] safe-bottom-pad safe-x-pad">
+      <!-- Thanh tiến độ Hồi mảnh màu vàng kim -->
+      <div class="w-full h-[2.5px] bg-white/10 overflow-hidden" aria-hidden="true">
+        <div id="act-progress-bar" class="h-full bg-gradient-to-r from-[#b58627] via-[#f3d98b] to-[#d4af37] transition-all duration-300" style="width:15%"></div>
+      </div>
+      <div class="greek-meander"></div>
+
+      <!-- Ngăn chú giải nguồn học thuật nhanh (không gián đoạn đọc thoại) -->
+      <div id="source-note-panel" class="overlay-hidden border-b border-[#d4af37]/30 bg-[#141c2f] px-3.5 sm:px-6 py-2 text-xs text-[#dce4f0]">
+        <div class="max-w-5xl mx-auto flex items-start justify-between gap-2">
+          <div class="space-y-1 min-w-0">
+            <div>
+              <span id="source-note-cite" class="font-mono font-semibold text-[#f3d98b] mr-1.5"></span>
+              <span id="source-note-text"></span>
+            </div>
+            <div id="source-note-debate" class="overlay-hidden text-[11px] text-orange-200"></div>
+            <div>
+              <button id="btn-open-line-inspector" type="button" class="text-[11px] font-semibold text-cyan-300 hover:text-cyan-200 underline cursor-pointer">🔎 Mở Hồ sơ Học thuật (Sự kiện · Văn bản cổ · Tranh luận · Nguồn)</button>
+            </div>
+          </div>
+          <button type="button" id="close-source-note" aria-label="Ẩn chú giải" class="text-slate-400 hover:text-white px-2 cursor-pointer flex-shrink-0">✕</button>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-1 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1.5 mb-1.5 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="speaker-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-md font-cinzel font-bold text-xs sm:text-sm bg-[#d4af37] text-[#0b0e17]">Socrates</span>
+            <div id="epistemic-badges" class="inline-flex items-center gap-1 flex-wrap" aria-label="Nhãn học thuật — bấm để xem chi tiết"></div>
+            <button type="button" id="btn-source-toggle" aria-expanded="false" title="Xem chú thích và nguồn học thuật" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/15 border border-white/15 text-[10px] sm:text-[11px] text-[#cbd5e1] cursor-pointer">ⓘ Nguồn</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline text-[10px] text-slate-500">Enter / → tiếp · ← lùi · Giữ Shift tua</span>
+            <span id="save-status-pill" aria-live="polite" class="text-[10px] font-mono text-slate-400"></span>
+            <div id="progress-text" class="text-[11px] font-mono text-[#8e99ad]">1 / 7</div>
+          </div>
+        </div>
+
+        <div id="dialogue-click-area" class="cursor-pointer min-h-[68px] sm:min-h-[76px] max-h-[116px] ios-scroll custom-scroll pr-1">
+          <div id="dialogue-text" aria-live="off" class="text-[#f7f3e8]"></div>
+        </div>
+
+        <!-- Thanh điều khiển 1 hàng chuẩn chạm 44px -->
+        <div class="flex items-center justify-between gap-1 mt-1.5 pt-1.5 border-t border-white/10 text-[11px] sm:text-xs">
+          <div class="flex items-center gap-1">
+            <button type="button" id="btn-back" title="Lùi câu trước (Phím ←)" class="touch-btn px-2.5 rounded-lg bg-[#161e33] hover:bg-[#222e4d] text-[#cbd5e1] disabled:opacity-40 cursor-pointer flex items-center gap-1">
+              <span>◀</span><span class="hidden sm:inline">Lùi</span>
+            </button>
+            <button type="button" id="btn-speed" title="Đổi tốc độ chữ" class="touch-btn px-2 rounded-lg bg-[#161e33] hover:bg-[#222e4d] text-[#f3d98b] font-semibold cursor-pointer">
+              ⚡<span id="speed-label">2x</span>
+            </button>
+            <button id="btn-fast-forward" type="button" aria-pressed="false" title="Giữ để tua nhanh lời thoại (hoặc giữ phím Shift)" class="touch-btn px-2.5 rounded-lg bg-[#d4af37]/20 hover:bg-[#d4af37]/35 border border-[#d4af37]/55 text-[#fff4c9] font-bold cursor-pointer select-none">
+              &gt;&gt; Tua<span class="hidden sm:inline"> nhanh</span>
+            </button>
+            <button id="btn-auto" type="button" aria-pressed="false" title="Tự động phát" class="touch-btn px-2 rounded-lg bg-[#161e33] hover:bg-[#222e4d] text-[#cbd5e1] cursor-pointer flex items-center gap-1">
+              <span id="auto-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+              <span class="hidden sm:inline">Auto</span>
+            </button>
+          </div>
+          <button type="button" id="btn-next" title="Tiếp tục (Enter hoặc →)" class="touch-btn px-3.5 rounded-lg bg-[#d4af37] hover:bg-[#e5c258] text-[#0b0e17] font-bold cursor-pointer flex items-center gap-1 flex-shrink-0">
+            <span>Tiếp tục</span><span>▶</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 2B. CÁC MÀN HÌNH CẢNH ĐỘC LẬP ==================== -->
+
+  <!-- MÀN HÌNH GIỚI THIỆU HỒI -->
+  <section id="act-intro-overlay" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-scene-overlay bg-[#0b0e17] flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="flex-shrink-0 bg-[#0d1220] border-b border-[#d4af37]/30 px-3 sm:px-5 pb-2 safe-top-pad flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="intro-act-num" class="px-2.5 py-0.5 rounded bg-[#d4af37] text-[#0b0e17] font-cinzel font-extrabold text-xs tracking-widest flex-shrink-0">HỒI I</span>
+        <span class="text-xs font-cormorant italic text-[#f3d98b] truncate">Athens · 399 TCN</span>
+      </div>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <button type="button" id="btn-intro-audio" aria-label="Nhạc nền" title="Nhạc nền &amp; Âm thanh" class="touch-btn px-2.5 rounded-lg bg-[#141c2f] hover:bg-[#1f2a44] border border-[#d4af37]/40 text-[#f3d98b] cursor-pointer flex items-center justify-center">
+          <span class="audio-status-icon">🎵</span>
+        </button>
+        <button type="button" id="btn-intro-home" aria-label="Về màn hình chính" title="Về màn hình chính" class="touch-btn px-2.5 rounded-lg bg-[#141c2f] hover:bg-[#1f2a44] border border-white/15 text-[#cbd5e1] cursor-pointer flex items-center justify-center">🏛️</button>
+      </div>
+    </div>
+
+    <div id="intro-scroll-area" class="flex-1 min-h-0 ios-scroll custom-scroll px-4 sm:px-6 py-4">
+      <div class="w-full max-w-2xl mx-auto flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div id="intro-context" class="text-[11px] sm:text-xs font-mono text-[#93c5fd] leading-relaxed break-words"></div>
+          <button type="button" id="btn-intro-peek-acad" class="overlay-hidden px-2 py-0.5 rounded-md bg-cyan-950/60 hover:bg-cyan-900/70 border border-cyan-400/40 text-[10px] text-cyan-200 cursor-pointer flex-shrink-0">ⓘ Xem ghi chú sử liệu</button>
+        </div>
+        <div id="intro-academic-bar" class="flex flex-wrap items-center gap-1.5"></div>
+        <p id="intro-academic-note" class="overlay-hidden text-[11px] sm:text-xs text-[#cbd5e1] bg-[#121829]/90 border border-cyan-400/30 rounded-lg px-3 py-2 leading-relaxed"></p>
+        <h2 id="intro-title" class="font-cinzel font-bold text-[#f7f3e8]"></h2>
+        <div class="text-xs sm:text-sm text-[#f3d98b] font-semibold leading-relaxed">
+          Chủ đề triết học: <span id="intro-theme" class="text-[#f7f3e8] font-normal"></span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#121829] border border-[#d4af37]/50 shadow-inner">
+          <div class="text-[10px] uppercase tracking-widest text-[#f3d98b] font-bold mb-1">Câu hỏi trung tâm</div>
+          <p id="intro-question" class="font-cormorant italic text-[#fff8e1]"></p>
+        </div>
+        <p id="intro-literary" class="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed"></p>
+        <div id="intro-char-container" class="intro-char-stage" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="flex-shrink-0 bg-[#0d1220] border-t border-[#d4af37]/30 px-4 sm:px-6 pt-3 safe-bottom-pad">
+      <div class="w-full max-w-2xl mx-auto flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2">
+        <button type="button" id="btn-skip-intro" class="touch-btn px-4 py-2.5 rounded-xl bg-[#1a2238] hover:bg-[#25314f] border border-white/20 text-[#cbd5e1] font-semibold text-xs sm:text-sm cursor-pointer">
+          Bỏ qua giới thiệu sân khấu
+        </button>
+        <button type="button" id="btn-start-act" class="touch-btn px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] font-bold text-xs sm:text-sm shadow-lg cursor-pointer">
+          Bắt đầu Hồi ▶
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LỚP PHỦ TRUY VẤN ELENCHUS 2 VÒNG -->
+  <section id="elenchus-overlay" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-scene-overlay bg-[#0b0e17]/97 backdrop-blur-md flex flex-col overflow-hidden safe-x-pad" role="dialog" aria-modal="true" aria-labelledby="elenchus-step-label">
+    <div class="flex-1 min-h-0 ios-scroll custom-scroll px-3.5 sm:px-6 py-4 safe-top-pad safe-bottom-pad flex flex-col items-center">
+      <div class="w-full max-w-2xl my-auto flex flex-col gap-2.5 py-2">
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#141c2f] border border-[#d4af37]/60">
+          <div class="flex items-center gap-2 min-w-0">
+            <button type="button" id="btn-elenchus-back" title="Quay lại câu thoại trước" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#cbd5e1] text-xs cursor-pointer flex-shrink-0">◀</button>
+            <span class="px-2 py-0.5 rounded bg-[#d4af37] text-[#0b0e17] font-cinzel font-extrabold text-[10px] sm:text-xs flex-shrink-0">ELENCHUS</span>
+            <span id="elenchus-step-label" class="text-xs sm:text-sm font-bold text-[#f3d98b] truncate">Vòng 1/2 — Nêu lập trường</span>
+          </div>
+          <span id="elenchus-topic-badge" class="text-[10px] sm:text-xs text-[#a6b0c2] italic truncate"></span>
+        </div>
+
+        <div id="elenchus-badges" class="flex flex-wrap items-center gap-1.5 px-1"></div>
+        <div id="elenchus-prompt" class="px-4 py-3 rounded-xl bg-[#0e1424] border border-[#d4af37]/50 text-[#f7f3e8] font-cormorant italic text-base sm:text-xl leading-snug"></div>
+
+        <!-- Vòng 2: Giả định nền tảng + Phản ví dụ -->
+        <div id="elenchus-analysis-box" class="overlay-hidden space-y-2">
+          <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-400/60 text-xs sm:text-sm">
+            <div class="text-[10px] uppercase tracking-wider font-bold text-amber-300 mb-1">🔎 Giả định nền tảng ẩn sau lập trường</div>
+            <p id="elenchus-premise-text" class="text-[#fef3c7] leading-relaxed"></p>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-950/60 border border-rose-400/60 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+              <div id="elenchus-counter-speaker" class="text-[10px] uppercase tracking-wider font-bold text-rose-300">⚡ Phản ví dụ truy vấn</div>
+              <div id="elenchus-counter-badges" class="flex flex-wrap items-center gap-1"></div>
+            </div>
+            <p id="elenchus-counter-text" class="text-[#ffe4e6] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Kết quả định tính sau Vòng 2 -->
+        <div id="elenchus-result-box" class="overlay-hidden p-3.5 rounded-xl bg-[#141c2f] border-2 border-[#d4af37] space-y-2.5">
+          <div id="elenchus-result-verdict" class="text-xs sm:text-sm font-bold text-[#f3d98b]"></div>
+          <p id="elenchus-result-detail" class="text-xs sm:text-sm text-[#e5e9f0] leading-relaxed"></p>
+          <div id="elenchus-cross-alert" class="overlay-hidden p-2.5 rounded-lg bg-rose-950/75 border border-rose-400/70 text-xs text-rose-200 leading-relaxed"></div>
+          <div class="flex justify-end">
+            <button type="button" id="btn-elenchus-done" class="touch-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] font-bold text-xs sm:text-sm cursor-pointer">Tiếp tục đối thoại ▶</button>
+          </div>
+        </div>
+
+        <div id="elenchus-options" class="flex flex-col gap-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOẠT CẢNH BỎ PHIẾU PSEPHOS -->
+  <section id="psephos-overlay" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-scene-overlay bg-[#0b0e17]/97 backdrop-blur-md flex flex-col overflow-hidden safe-x-pad" role="dialog" aria-modal="true" aria-labelledby="psephos-title">
+    <div class="flex-1 min-h-0 ios-scroll custom-scroll px-3.5 sm:px-6 py-4 safe-top-pad safe-bottom-pad flex flex-col items-center">
+      <div class="w-full max-w-2xl my-auto bg-[#141c2f] border-2 border-[#d4af37] rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3">
+        <div class="text-center">
+          <div class="text-[10px] uppercase tracking-[0.22em] text-[#f3d98b]">Nghi Thức Bỏ Phiếu Đĩa Đồng Psephos · Heliaia</div>
+          <h3 id="psephos-title" class="font-cinzel text-base sm:text-xl font-bold text-[#f7f3e8] mt-0.5"></h3>
+        </div>
+
+        <div class="p-3 rounded-xl bg-cyan-950/45 border border-cyan-400/50">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" data-inspect-label="primary_source" data-inspect-src="plato_apol_36a" class="acad-badge lbl-primary">[PRIMARY SOURCE]</button>
+              <button type="button" data-inspect-label="fact" data-inspect-src="plato_apol_36a" class="acad-badge lbl-fact">[FACT]</button>
+            </div>
+            <span id="psephos-primary-cite" class="text-[11px] font-mono text-cyan-300">Plato, Apology 36a</span>
+          </div>
+          <p id="psephos-primary-text" class="text-xs sm:text-sm text-[#e6f7ef] leading-relaxed"></p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#0d1220] border border-orange-400/50">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" data-inspect-label="disputed" data-inspect-src="diog_laert_2_40" class="acad-badge lbl-disputed">[DISPUTED]</button>
+              <button type="button" data-inspect-label="reconstruction" data-inspect-src="diog_laert_2_40" class="acad-badge lbl-recon">[RECONSTRUCTION]</button>
+            </div>
+            <span id="psephos-secondary-cite" class="text-[11px] font-mono text-amber-300">Diogenes Laërtius 2.41–42</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="bg-[#141c2f] rounded-xl p-3 border border-[#4c7a5b]/60">
+              <div id="psephos-lbl-left" class="text-[11px] text-[#86efac] font-semibold mb-1">Trục Đặc — VÔ TỘI</div>
+              <div id="vote-left-num" class="font-cinzel text-2xl sm:text-3xl font-extrabold text-[#86efac]">~0</div>
+            </div>
+            <div class="bg-[#141c2f] rounded-xl p-3 border border-[#b84438]/60">
+              <div id="psephos-lbl-right" class="text-[11px] text-[#fca5a5] font-semibold mb-1">Trục Rỗng — CÓ TỘI</div>
+              <div id="vote-right-num" class="font-cinzel text-2xl sm:text-3xl font-extrabold text-[#fca5a5]">~0</div>
+            </div>
+          </div>
+          <p id="psephos-note" class="text-xs text-[#cbd5e1] italic text-center mt-2 leading-relaxed"></p>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-purple-950/35 border border-purple-400/40 text-[11px] text-purple-100 leading-relaxed flex flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-inspect-label="uncertain" data-inspect-src="arist_athpol" class="acad-badge lbl-uncertain">[UNCERTAIN]</button>
+            <strong class="text-purple-200">Lưu ý khảo cổ &amp; niên đại thủ tục bỏ phiếu năm 399 TCN</strong>
+          </div>
+          <p id="psephos-procedure-note">Đĩa đồng trục đặc/trục rỗng (<em>psephos</em>) được mô tả trong <em>Athenaion Politeia</em> 68–69 (thập niên 330–320 TCN). Vào năm 399 TCN, tòa án có thể vẫn bỏ sỏi/vỏ sò vào hai vò riêng (như Aristophanes, <em>Wasps</em>, 422 TCN). Quy mô đoàn bồi thẩm 500 hay 501 người cũng chưa có chứng cứ tuyệt đối.</p>
+        </div>
+
+        <div class="flex justify-center pt-1">
+          <button type="button" id="btn-psephos-continue" class="overlay-hidden touch-btn px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] font-bold text-xs sm:text-sm cursor-pointer">Tiếp tục phiên tòa ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HỒI V: DI SẢN CỦA MỘT CÂU HỎI -->
+  <section id="act5-overlay" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-scene-overlay bg-[#080b14]/96 backdrop-blur-md flex flex-col overflow-hidden safe-x-pad" role="dialog" aria-modal="true" aria-label="Hồi V — Di sản của một câu hỏi">
+    <div class="flex-1 min-h-0 ios-scroll custom-scroll px-4 sm:px-6 py-5 safe-top-pad safe-bottom-pad flex flex-col items-center">
+      <!-- Giai đoạn 1: Khoảnh khắc im lặng 3.5 giây -->
+      <div id="act5-silence-view" class="my-auto flex flex-col items-center text-center space-y-4">
+        <div class="silence-orb w-14 h-14 rounded-full border border-[#d4af37]/60 bg-[#d4af37]/15 flex items-center justify-center">
+          <div class="w-4 h-4 rounded-full bg-[#f3d98b]/80"></div>
+        </div>
+        <p class="font-cormorant italic text-lg sm:text-2xl text-[#e2d7bc] tracking-wide">Khoảnh khắc im lặng...</p>
+        <p class="text-[11px] text-slate-400">Âm thanh lắng xuống trên bầu trời Athens.</p>
+      </div>
+
+      <!-- Giai đoạn 2: Văn bản tưởng niệm & Câu hỏi trao lại cho người chơi -->
+      <div id="act5-memorial-view" class="overlay-hidden w-full max-w-2xl my-auto bg-[#121829]/98 border-2 border-[#d4af37]/65 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="font-cinzel text-xs tracking-[0.22em] text-[#f3d98b] font-bold">HỒI V · DI SẢN CỦA MỘT CÂU HỎI</span>
+          <div class="flex flex-wrap items-center gap-1">
+            <button type="button" data-inspect-label="interpretation" class="acad-badge lbl-interp">[INTERPRETATION]</button>
+            <button type="button" data-inspect-label="fiction" class="acad-badge lbl-fiction" title="Văn bản tưởng niệm do biên tập sáng tác, không phải văn bản cổ">[FICTION]</button>
+          </div>
+        </div>
+
+        <div class="space-y-3 font-cormorant text-base sm:text-lg text-[#f3ecdc] leading-relaxed border-l-2 border-[#d4af37]/60 pl-4">
+          <p>Socrates không để lại một bộ kinh thư nào, cũng không tự nhận mình nắm giữ chân lý tuyệt đối. Ông không phải vị thánh đứng ngoài sai lầm, mà là một công dân bình thường chọn sống trọn vẹn với một đòi hỏi khắt khe: không bao giờ đánh đổi sự trung thực với lý trí của chính mình để lấy sự yên ổn dễ dãi.</p>
+          <p>Chén độc dược năm 399 TCN có thể khép lại giọng nói của một con người ở tuổi bảy mươi, nhưng nó không thể khép lại điều ông đã đánh thức. Bởi một câu hỏi chân thực không thuộc về riêng ai; nó tiếp tục sống mỗi khi ta dừng lại trước một niềm tin tưởng chừng hiển nhiên và tự hỏi: <em>“Liệu điều ta đang tin có thực sự đứng vững không?”</em></p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#0b0e17] border border-[#d4af37]/45 space-y-2">
+          <label for="act5-user-question" class="block font-cormorant italic text-base sm:text-lg text-[#fff4d1]">
+            “Sau khi đi qua hành trình này, nếu Socrates đang ngồi trước mặt bạn, câu hỏi nào bạn muốn hỏi ông nhất?”
+          </label>
+          <textarea id="act5-user-question" rows="3" maxlength="1000" placeholder="Viết câu hỏi của bạn tại đây (không bắt buộc — sẽ được lưu lại trong hành trình tư duy)..." class="w-full resize-none rounded-xl bg-[#141c2f] border border-[#d4af37]/40 focus:border-[#f3d98b] focus:outline-none px-3 py-2 text-xs sm:text-sm text-[#f7f3e8] placeholder:text-slate-400"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button type="button" id="btn-act5-reflect" class="touch-btn px-4 py-2.5 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 border border-sky-400/60 text-sky-200 font-semibold text-xs sm:text-sm cursor-pointer">
+            🧠 Suy ngẫm thêm
+          </button>
+          <button type="button" id="btn-act5-audit" class="touch-btn px-4 py-2.5 rounded-xl bg-[#1c2640] hover:bg-[#273558] border border-[#d4af37]/55 text-[#f3d98b] font-semibold text-xs sm:text-sm cursor-pointer">
+            📜 Xem hành trình tư duy
+          </button>
+          <button type="button" id="btn-act5-complete" class="touch-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] font-bold text-xs sm:text-sm cursor-pointer">
+            Hoàn tất hành trình ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Giai đoạn 3: Thẻ hoàn tất trang nhã -->
+      <div id="act5-complete-view" class="overlay-hidden w-full max-w-lg my-auto bg-[#121829] border-2 border-[#d4af37] rounded-2xl p-6 text-center shadow-2xl space-y-4">
+        <div class="text-3xl">🏛️</div>
+        <h3 class="font-cinzel text-xl font-bold text-[#f3d98b]">Hành Trình Đã Khép Lại — Câu Hỏi Vẫn Mở</h3>
+        <p id="act5-complete-save-msg" class="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">Cảm ơn bạn đã đi trọn 5 Hồi của <strong>ATHENS 399 TCN</strong>. Câu hỏi và hành trình lập luận của bạn đã được lưu lại.</p>
+        <div id="act5-saved-q-preview" class="overlay-hidden p-3 rounded-xl bg-[#0b0e17] border border-white/10 text-xs italic text-[#f3d98b]"></div>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <button type="button" id="btn-complete-audit" class="touch-btn px-4 py-2.5 rounded-xl bg-[#1c2640] hover:bg-[#273558] border border-[#d4af37]/50 text-[#f3d98b] text-xs sm:text-sm font-semibold cursor-pointer">Xem Bản Kiểm Toán</button>
+          <button type="button" id="btn-complete-card" class="touch-btn px-4 py-2.5 rounded-xl bg-amber-950/75 hover:bg-amber-900/80 border border-[#d4af37]/70 text-[#f3d98b] text-xs sm:text-sm font-bold cursor-pointer">🖼️ Xuất Thẻ Tư Duy (Story)</button>
+          <button type="button" id="btn-complete-home" class="touch-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] text-xs sm:text-sm font-bold cursor-pointer">Về Toàn cảnh Athens</button>
+          <button type="button" id="btn-complete-replay" class="touch-btn px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#f7f3e8] text-xs sm:text-sm cursor-pointer">↺ Chơi lại</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MODAL NHẬT KÝ HỘI THOẠI & NGUỒN ==================== -->
+  <div id="chat-modal-backdrop" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal bg-black/85 backdrop-blur-sm flex justify-end overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="chat-drawer-title">
+    <aside id="chat-drawer" class="w-full sm:w-[440px] h-[100dvh] bg-[#0b0e17] sm:border-l border-[#d4af37]/45 shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex-shrink-0 px-4 pb-3 border-b border-[#d4af37]/35 bg-[#0d1220] safe-top-pad">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="chat-drawer-title" class="font-cinzel font-bold text-sm sm:text-base text-[#f3d98b]">💬 Nhật Ký Hội Thoại &amp; Nguồn</h3>
+          <button type="button" id="close-chat-drawer" aria-label="Đóng nhật ký" class="touch-btn px-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 font-bold cursor-pointer flex items-center justify-center">✕</button>
+        </div>
+        <div class="flex items-center gap-1.5 mt-2.5">
+          <button type="button" id="log-tab-dialogue" class="flex-1 py-2 px-3 rounded-lg bg-[#d4af37] text-[#0b0e17] font-bold text-xs cursor-pointer">Lời thoại &amp; Nguồn</button>
+          <button type="button" id="log-tab-codex" class="flex-1 py-2 px-3 rounded-lg bg-[#141c2f] text-[#cbd5e1] border border-white/10 font-semibold text-xs cursor-pointer">Thông báo Codex (<span id="log-codex-notif-count">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="chat-stream-body" class="flex-1 min-h-0 ios-scroll custom-scroll p-3.5 flex flex-col gap-3 safe-bottom-pad"></div>
+      <div id="chat-codex-notifs" class="overlay-hidden flex-1 min-h-0 ios-scroll custom-scroll p-3.5 flex flex-col gap-3 safe-bottom-pad"></div>
+    </aside>
+  </div>
+
+  <!-- ==================== 4. MODAL BÁCH KHOA CODEX (40 MỤC + BỘ LỌC) ==================== -->
+  <div id="modal-codex" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal flex items-center justify-center bg-black/86 p-3 sm:p-5 safe-top-pad safe-bottom-pad safe-x-pad" role="dialog" aria-modal="true" aria-labelledby="codex-modal-title">
+    <div class="w-full max-w-3xl max-h-full bg-[#141c2f] border-2 border-[#d4af37]/60 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex-shrink-0 px-4 py-3 border-b border-[#d4af37]/30 bg-[#0d1220] space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 id="codex-modal-title" class="font-cinzel font-bold text-base text-[#f3d98b]">📜 Bách Khoa Học Thuật &amp; Sử Liệu (40 Mục)</h3>
+            <p class="text-[11px] text-[#a6b0c2]">Bấm từ khóa vàng trong lời thoại để mở khóa đủ 40/40 mục (gồm 8 mục Ngụy biện mở sẵn &amp; 4 mục Mùa 2). Tự động lưu tiến trình.</p>
+          </div>
+          <button type="button" id="close-codex" aria-label="Đóng Codex" class="touch-btn px-3 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+        </div>
+        <div id="codex-filter-bar" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-0.5 text-[11px]">
+          <button type="button" data-codex-filter="all" class="codex-filter-btn px-2.5 py-1 rounded-full bg-[#d4af37] text-[#0b0e17] font-bold cursor-pointer flex-shrink-0">Tất cả (32)</button>
+          <button type="button" data-codex-filter="unlocked" class="codex-filter-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-[#cbd5e1] border border-white/10 cursor-pointer flex-shrink-0">Đã mở khóa</button>
+          <button type="button" data-codex-filter="fact" class="codex-filter-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-[#6ee7b7] border border-emerald-400/35 cursor-pointer flex-shrink-0">[FACT]</button>
+          <button type="button" data-codex-filter="primary_source" class="codex-filter-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-[#67e8f9] border border-cyan-400/35 cursor-pointer flex-shrink-0">[PRIMARY SOURCE]</button>
+          <button type="button" data-codex-filter="interpretation" class="codex-filter-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-[#93c5fd] border border-blue-400/35 cursor-pointer flex-shrink-0">[INTERPRETATION]</button>
+          <button type="button" data-codex-filter="reconstruction" class="codex-filter-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-[#fcd34d] border border-amber-400/35 cursor-pointer flex-shrink-0">[RECONSTRUCTION]</button>
+          <button type="button" data-codex-filter="disputed" class="codex-filter-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-[#fdba74] border border-orange-400/40 cursor-pointer flex-shrink-0">[DISPUTED]</button>
+          <button type="button" data-codex-filter="uncertain" class="codex-filter-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-[#d8b4fe] border border-purple-400/40 cursor-pointer flex-shrink-0">[UNCERTAIN]</button>
+        </div>
+      </div>
+      <div id="codex-grid" class="flex-1 min-h-0 ios-scroll p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3 custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MODAL KHỞI ĐỘNG LẠI SẠCH ==================== -->
+  <div id="modal-reset" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal flex items-center justify-center bg-black/86 p-4 safe-x-pad" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="w-full max-w-md bg-[#141c2f] border-2 border-[#d4af37]/65 rounded-2xl p-5 shadow-2xl space-y-3">
+      <h3 id="reset-modal-title" class="font-cinzel font-bold text-base text-[#f3d98b]">↺ Khởi Động Lại Hành Trình</h3>
+      <p class="text-xs sm:text-sm text-[#d1d9e6] leading-relaxed">Hủy toàn bộ bộ đếm đang chạy, đặt lại 5 Hồi chính và 3 Hồi phụ (I·B, III·B, IV·B), lịch sử lùi và Bản Kiểm Toán Lập Luận về trạng thái ban đầu.</p>
+      <div class="p-2.5 rounded-xl bg-[#0b0e17] border border-amber-400/35 text-[11px] text-amber-100 leading-relaxed space-y-2">
+        <div><strong>Lưu ý phạm vi xóa:</strong> Thao tác này chỉ đặt lại tiến trình cục bộ trên trình duyệt hiện tại — <strong>không xóa</strong> bản sao lưu trên Supabase Cloud (nếu muốn xóa dữ liệu Cloud, hãy mở mục <strong>🔐 Cloud</strong>).</div>
+        <label class="inline-flex items-center gap-2 text-slate-200 cursor-pointer select-none">
+          <input id="chk-reset-clear-timeline" type="checkbox" class="accent-emerald-500 cursor-pointer" />
+          <span>Xóa luôn Hồ sơ Tiến bộ 7 chiều cục bộ (Timeline)</span>
+        </label>
+      </div>
+      <div class="flex flex-col gap-2 pt-1">
+        <button type="button" id="btn-reset-keep-codex" class="touch-btn w-full px-4 py-2.5 rounded-xl bg-[#d4af37] hover:bg-[#e5c258] text-[#0b0e17] font-bold text-xs sm:text-sm cursor-pointer">Chơi lại (Giữ Codex đã mở)</button>
+        <button type="button" id="btn-reset-all" class="touch-btn w-full px-4 py-2.5 rounded-xl bg-rose-900/75 hover:bg-rose-800 border border-rose-400/60 text-rose-100 font-semibold text-xs sm:text-sm cursor-pointer">Xóa sạch toàn bộ dữ liệu</button>
+        <button type="button" id="btn-reset-cancel" class="touch-btn w-full px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[#cbd5e1] text-xs sm:text-sm cursor-pointer">Hủy bỏ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. BẢNG ĐÁNH GIÁ TƯ DUY 7 CHIỀU & BẢN KIỂM TOÁN LẬP LUẬN ==================== -->
+  <div id="modal-audit" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal flex items-center justify-center bg-black/88 p-3 sm:p-5 safe-top-pad safe-bottom-pad" role="dialog" aria-modal="true" aria-labelledby="audit-modal-title">
+    <div class="w-full max-w-4xl max-h-full bg-[#141c2f] border-2 border-[#d4af37] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex-shrink-0 px-4 sm:px-6 py-3 border-b border-[#d4af37]/35 bg-[#0b0e17] space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-[#f3d98b]">Học Viện Akademeia · Đánh Giá Tư Duy Định Tính (Không Chấm Điểm Số)</div>
+            <h2 id="audit-modal-title" class="font-cinzel text-lg sm:text-xl font-extrabold text-[#f7f3e8]">BẢNG ĐÁNH GIÁ TƯ DUY &amp; KIỂM TOÁN LẬP LUẬN</h2>
+          </div>
+          <button type="button" id="close-audit" aria-label="Đóng" class="touch-btn px-3 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-0.5 text-xs">
+          <button type="button" data-audit-tab="elenchus" class="audit-tab-btn px-3 py-1.5 rounded-lg bg-[#d4af37] text-[#0b0e17] font-bold cursor-pointer flex-shrink-0">📊 Đánh giá 7 chiều (Phiên Elenchus)</button>
+          <button type="button" data-audit-tab="journey" class="audit-tab-btn px-3 py-1.5 rounded-lg bg-[#1a243d] text-[#cbd5e1] border border-white/10 font-semibold cursor-pointer flex-shrink-0">🏛️ Hành trình 5 Hồi (Kịch bản)</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: BẢNG ĐÁNH GIÁ TƯ DUY 7 CHIỀU SAU PHIÊN ELENCHUS -->
+      <div id="audit-tab-elenchus" class="flex-1 min-h-0 ios-scroll p-4 sm:p-5 space-y-4 custom-scroll">
+        <div id="eval-meta-banner" class="p-3.5 rounded-xl bg-[#0d1220] border border-amber-400/50 text-xs space-y-2"></div>
+        <div id="eval-confidence-box" class="p-3.5 rounded-xl bg-[#0d1220] border border-cyan-400/40 text-xs sm:text-sm space-y-1.5"></div>
+        <div>
+          <h3 class="font-cinzel text-xs sm:text-sm font-bold text-[#f3d98b] uppercase mb-2">7 Chiều Đánh Giá Tư Duy (Kèm Lý Do &amp; Trích Dẫn Cụ Thể)</h3>
+          <div id="eval-before-after-box" class="overlay-hidden p-3 rounded-xl bg-[#0d1424] border border-[#d4af37]/35"></div>
+          <div id="eval-dimensions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div id="eval-strengths-box" class="p-3.5 rounded-xl bg-emerald-950/25 border border-emerald-400/40 text-xs sm:text-sm space-y-2"></div>
+          <div id="eval-weaknesses-box" class="p-3.5 rounded-xl bg-amber-950/25 border border-amber-400/40 text-xs sm:text-sm space-y-2"></div>
+        </div>
+        <div id="eval-fallacies-box" class="p-3.5 rounded-xl bg-rose-950/25 border border-rose-400/45 text-xs sm:text-sm space-y-2"></div>
+        <div id="eval-missing-evidence-box" class="p-3.5 rounded-xl bg-[#0d1220] border border-purple-400/40 text-xs sm:text-sm space-y-2"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div id="eval-followup-box" class="p-3.5 rounded-xl bg-[#0d1220] border border-sky-400/40 text-xs sm:text-sm space-y-2"></div>
+          <div id="eval-suggestions-box" class="p-3.5 rounded-xl bg-[#0d1220] border border-[#d4af37]/40 text-xs sm:text-sm space-y-2"></div>
+        </div>
+        <div id="eval-ai-refinement-box" class="overlay-hidden p-3.5 rounded-xl bg-sky-950/30 border border-sky-400/50 text-xs sm:text-sm space-y-2"></div>
+        <div id="eval-verification-box" class="p-3.5 rounded-xl bg-[#0b0e17] border border-[#d4af37]/55 text-xs space-y-2.5"></div>
+      </div>
+
+      <!-- TAB 2: HÀNH TRÌNH LẬP LUẬN TRONG 5 HỒI KỊCH BẢN -->
+      <div id="audit-tab-journey" class="overlay-hidden flex-1 min-h-0 ios-scroll p-4 sm:p-5 space-y-4 custom-scroll">
+        <div id="audit-qualitative" class="p-3.5 rounded-xl bg-[#0d1220] border border-[#d4af37]/40 text-xs sm:text-sm space-y-2"></div>
+        <div id="audit-contradictions" class="p-3.5 rounded-xl bg-[#0d1220] border border-white/15 text-xs sm:text-sm space-y-1"></div>
+        <div id="audit-act5-q" class="overlay-hidden p-3.5 rounded-xl bg-sky-950/35 border border-sky-400/45 text-xs sm:text-sm"></div>
+        <div>
+          <h3 class="font-cinzel text-xs sm:text-sm font-bold text-[#f3d98b] uppercase mb-2">Chuỗi Lập Trường, Giả Định &amp; Xử Lý Phản Ví Dụ</h3>
+          <div id="audit-timeline" class="space-y-2"></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0d1220] border border-sky-400/35">
+          <h3 class="font-cinzel text-xs sm:text-sm font-bold text-sky-300 mb-2">✦ 3 Câu Hỏi Mở Để Tiếp Tục Suy Ngẫm</h3>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-[#dbeafe] leading-relaxed">
+            <li>Nếu một niềm tin giúp cộng đồng ổn định nhưng lại dựa trên định kiến sai lầm, điều gì đáng được ưu tiên hơn — và ranh giới trách nhiệm nằm ở đâu?</li>
+            <li>Làm sao hòa giải căng thẳng giữa Socrates trong <em>Apology 29d</em> (“tuân theo tiếng gọi triết lý hơn lệnh cấm”) và Socrates trong <em>Crito 51b</em> (“phải thuyết phục hoặc tuân phục Luật pháp”)?</li>
+            <li>Khi gặp một phản ví dụ làm lung lay niềm tin lâu năm, điều gì khiến con người chọn tinh chỉnh trung thực thay vì bảo vệ bằng mọi giá?</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="flex-shrink-0 px-4 py-3 border-t border-[#d4af37]/30 bg-[#0b0e17] flex flex-wrap justify-center gap-2">
+        <button type="button" id="btn-audit-copy" class="touch-btn px-4 py-2 rounded-xl bg-[#1c2640] hover:bg-[#283659] border border-[#d4af37]/50 text-[#f3d98b] font-semibold text-xs sm:text-sm cursor-pointer">📋 Sao chép báo cáo đánh giá</button>
+        <button type="button" id="btn-audit-print" class="touch-btn px-4 py-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/80 border border-emerald-400/50 text-emerald-100 font-semibold text-xs sm:text-sm cursor-pointer">🖨️ Xuất Hồ sơ (In/PDF)</button>
+        <button type="button" id="btn-audit-card" class="touch-btn px-4 py-2 rounded-xl bg-amber-950/75 hover:bg-amber-900/85 border border-[#d4af37]/70 text-[#f3d98b] font-bold text-xs sm:text-sm cursor-pointer">🖼️ Xuất Thẻ Tư Duy (PNG)</button>
+        <button type="button" id="btn-audit-ai-deep" class="overlay-hidden touch-btn px-4 py-2 rounded-xl bg-indigo-700/80 hover:bg-indigo-600 border border-indigo-400/50 text-indigo-100 font-semibold text-xs sm:text-sm cursor-pointer">✨ Phân tích bổ sung (Gemini AI)</button>
+        <button type="button" id="btn-audit-ai" class="touch-btn px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm cursor-pointer">🧠 Mở Phòng Truy Vấn Elenchus</button>
+        <button type="button" id="btn-audit-replay" class="touch-btn px-4 py-2 rounded-xl bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] font-bold text-xs sm:text-sm cursor-pointer">↺ Chơi lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. PHÒNG TRUY VẤN ELENCHUS (ENGINE 7 BƯỚC + AI TÙY CHỌN MINH BẠCH) ==================== -->
+  <div id="modal-ai" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal flex items-center justify-center bg-black/86 p-2.5 sm:p-5 safe-top-pad safe-bottom-pad safe-x-pad" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="w-full max-w-2xl h-full max-h-[92dvh] bg-[#101626] border-2 border-sky-400/55 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex-shrink-0 px-3 sm:px-4 py-2 border-b border-sky-400/30 bg-[#0b0e17] flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="ai-modal-title" class="font-cinzel font-bold text-sm sm:text-base text-[#f3d98b] truncate flex-1 min-w-0">🧠 Phòng Truy Vấn Elenchus</h3>
+          <div class="flex items-center gap-1 flex-shrink-0">
+            <button type="button" id="btn-ai-to-reverse" title="Chuyển sang Chế độ Đảo Vai" aria-label="Chuyển sang Chế độ Đảo Vai" class="px-2 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/50 text-xs text-purple-200 font-semibold cursor-pointer">🎭</button>
+            <button type="button" id="btn-ai-eval" title="Xem bảng đánh giá tư duy 7 chiều" class="px-2 py-1.5 rounded-lg bg-[#d4af37]/20 hover:bg-[#d4af37]/35 border border-[#d4af37]/50 text-xs text-[#f3d98b] font-semibold cursor-pointer">📊</button>
+            <button type="button" id="btn-ai-card" title="Xuất Thẻ Tư Duy (PNG)" aria-label="Xuất Thẻ Tư Duy (PNG)" class="px-2 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/55 text-xs text-amber-200 font-semibold cursor-pointer">🖼️</button>
+            <button type="button" id="btn-ai-copy" title="Sao chép hồ sơ &amp; đánh giá" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-[#f3d98b] cursor-pointer">📋</button>
+            <button type="button" id="btn-ai-settings" title="Cấu hình AI" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-sky-200 cursor-pointer">⚙️</button>
+            <button type="button" id="btn-ai-clear" title="Phiên mới" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-slate-300 cursor-pointer">Mới</button>
+            <button type="button" id="close-ai" aria-label="Đóng" class="px-2 py-1.5 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="ai-mode-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/50 whitespace-nowrap">Chế độ cục bộ</span>
+          <span id="ai-step-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40 truncate max-w-full">Bước 1/3: CLAIM</span>
+        </div>
+      </div>
+
+      <div id="ai-settings-panel" class="overlay-hidden px-4 py-3 border-b border-sky-400/35 bg-[#0d1424] text-xs space-y-2 flex-shrink-0 ios-scroll max-h-[48dvh] custom-scroll">
+        <div class="flex items-center justify-between gap-2">
+          <strong class="text-sky-200">🔒 Kết nối AI / Proxy tùy chọn (Chỉ giữ trong RAM, không lưu ổ đĩa)</strong>
+          <button type="button" id="close-ai-settings" aria-label="Đóng cài đặt AI" class="text-slate-400 hover:text-white px-2 cursor-pointer">✕</button>
+        </div>
+        <div class="p-2 rounded-lg bg-amber-950/45 border border-amber-400/45 text-[11px] text-amber-100 leading-relaxed">
+          <strong>Lưu ý bảo mật:</strong> Ứng dụng frontend tĩnh <strong>không thể giữ bí mật khóa API</strong> khi triển khai công khai (mọi khóa nhập tại đây chỉ nên dùng thử nghiệm cá nhân và xóa sau khi dùng). Với triển khai công khai, hãy dùng <strong>Proxy HTTPS phía backend</strong> có xác thực và giới hạn hạn mức.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label for="ai-key-input" class="sr-only">Gemini API Key cá nhân (chỉ lưu trong RAM)</label>
+            <input id="ai-key-input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Gemini API Key cá nhân (chỉ RAM)..." class="w-full rounded-lg bg-[#141c2f] border border-white/20 px-2.5 py-2 text-xs text-white focus:border-[#d4af37] focus:outline-none" />
+          </div>
+          <div>
+            <label for="ai-proxy-input" class="sr-only">URL Proxy HTTPS tin cậy</label>
+            <input id="ai-proxy-input" type="url" autocomplete="off" spellcheck="false" placeholder="Hoặc URL Proxy HTTPS tin cậy của bạn..." class="w-full rounded-lg bg-[#141c2f] border border-white/20 px-2.5 py-2 text-xs text-white focus:border-[#d4af37] focus:outline-none" />
+          </div>
+        </div>
+        <div id="ai-proxy-warning" class="overlay-hidden p-2 rounded-lg bg-orange-950/55 border border-orange-400/55 text-[11px] text-orange-100 leading-relaxed"></div>
+        <div class="space-y-1.5 pt-0.5 text-[11px] text-slate-200">
+          <label class="flex items-start gap-2 cursor-pointer select-none">
+            <input id="ai-consent-external" type="checkbox" class="mt-0.5 accent-[#d4af37] cursor-pointer" />
+            <span>Tôi đồng ý gửi câu trả lời của mình tới máy chủ đã chọn (mặc định không gửi dữ liệu ra ngoài khi chưa đánh dấu).</span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer select-none text-slate-300">
+            <input id="ai-consent-history" type="checkbox" class="mt-0.5 accent-[#d4af37] cursor-pointer" />
+            <span>Cho phép gửi kèm lịch sử đối thoại gần nhất &amp; lập trường 5 Hồi để tăng ngữ cảnh (tắt = chỉ gửi câu hiện tại, giảm tối đa dữ liệu).</span>
+          </label>
+        </div>
+        <div id="ai-sec-status" class="text-[10px] font-mono text-slate-400"></div>
+        <div id="ai-cfg-error" class="overlay-hidden text-[11px] text-rose-300 font-medium"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <span class="text-[10px] text-slate-400">Model: <code>gemini-2.5-flash</code> · Giới hạn phiên: tối đa 20 lượt, giãn cách 3 giây.</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-clear-ai-cfg" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-950/75 hover:bg-rose-900 border border-rose-400/50 text-rose-100 text-[11px] font-semibold cursor-pointer">Ngắt &amp; Xóa khóa</button>
+            <button id="btn-save-ai-cfg" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold cursor-pointer">Áp dụng phiên này</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bài mẫu 7 bước Tốt vs. Yếu (Worked Example cho người mới) -->
+      <details id="ai-worked-example" class="px-3 py-1.5 border-b border-white/10 bg-[#0d1324] text-[11px] text-slate-200 flex-shrink-0">
+        <summary class="cursor-pointer font-semibold text-[#f3d98b] select-none">📖 Xem nhanh Bài mẫu Elenchus: Lập luận vững vs. Lập luận yếu</summary>
+        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 pb-1">
+          <div class="p-2 rounded-lg bg-rose-950/25 border border-rose-400/35 space-y-1">
+            <div class="font-bold text-rose-200">✗ Ví dụ yếu (mơ hồ / vòng tròn)</div>
+            <p class="text-slate-300"><em>“AI có hại vì nó làm mọi người lười biếng và chắc chắn làm giáo dục sụp đổ.”</em></p>
+            <p class="text-slate-400">Thiếu phạm vi, gộp mọi cách dùng AI, nhảy cóc trượt dốc và không có phản ví dụ.</p>
+          </div>
+          <div class="p-2 rounded-lg bg-emerald-950/35 border border-emerald-400/35 space-y-1">
+            <div class="font-bold text-emerald-200">✓ Ví dụ vững (có phạm vi + phản ví dụ)</div>
+            <p class="text-slate-200"><em>“Nếu sinh viên dùng AI viết thay bài luận thì năng lực tự lập luận sẽ suy giảm vì thiếu rèn luyện cấu trúc; tuy nhiên phản ví dụ là dùng AI để chất vấn dàn ý có thể hỗ trợ học tập, nên cần giới hạn cấm viết thay chứ không cấm toàn bộ.”</em></p>
+          </div>
+        </div>
+      </details>
+
+      <!-- Công tắc chọn chế độ Nhanh (3 bước) vs Chuyên sâu (7 bước) -->
+      <div class="px-3 py-1.5 border-b border-white/10 bg-[#0d1324] flex items-center justify-between gap-2 flex-wrap flex-shrink-0">
+        <div role="tablist" aria-label="Chế độ Elenchus" class="inline-flex items-center gap-1 bg-[#080c17] p-0.5 rounded-lg border border-white/10 text-[11px]">
+          <button type="button" role="tab" id="btn-elenchus-mode-quick" data-elenchus-mode="quick" aria-selected="true" class="px-2.5 py-1 rounded-md bg-[#d4af37] text-[#0b0e17] font-bold cursor-pointer">⚡ Nhanh (3 bước)</button>
+          <button type="button" role="tab" id="btn-elenchus-mode-full" data-elenchus-mode="full" aria-selected="false" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white cursor-pointer">🎓 Chuyên sâu (7 bước)</button>
+        </div>
+        <span id="elenchus-mode-hint" class="hidden sm:inline text-[10px] text-slate-400">Gọn nhẹ: Luận đề → Phản ví dụ → Điều chỉnh</span>
+      </div>
+
+      <!-- Thanh tiến trình State Machine (3 bước hoặc 7 bước) -->
+      <div id="elenchus-step-strip" role="navigation" aria-label="Tiến trình Elenchus" class="px-3 py-1.5 border-b border-[#d4af37]/25 bg-[#0c1120] flex items-center gap-1 overflow-x-auto custom-scroll flex-shrink-0"></div>
+
+      <!-- Khung hướng dẫn gọn & điều hướng bước hiện tại (tối ưu chiều cao mobile) -->
+      <div id="elenchus-step-bar" class="px-3 py-1.5 border-b border-white/10 bg-[#12192c] text-[11px] space-y-1 flex-shrink-0 max-h-[26dvh] ios-scroll custom-scroll">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div id="elenchus-step-prompt" class="text-[#f3e6cc] font-medium leading-snug flex-1 min-w-[180px]"></div>
+          <div class="flex items-center gap-1 flex-shrink-0">
+            <button id="btn-ai-prev-step" type="button" title="Quay lại bước trước" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-[11px] text-slate-200 disabled:opacity-35 cursor-pointer">◀</button>
+            <button id="btn-ai-next-step" type="button" title="Hoàn thành bước hiện tại" class="px-2.5 py-1 rounded-lg bg-[#d4af37] hover:bg-[#e5c258] text-[#0b0e17] font-bold text-[11px] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">Hoàn thành ▶</button>
+          </div>
+        </div>
+        <div id="elenchus-step-criteria" class="hidden sm:flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] text-slate-300"></div>
+        <div id="ai-claim-confidence-row" class="flex items-center gap-2 text-[10px] text-slate-300">
+          <label for="ai-initial-confidence" class="flex-shrink-0 text-[#f3d98b]">Tin tưởng:</label>
+          <input id="ai-initial-confidence" type="range" min="0" max="100" step="5" value="70" class="athens-slider flex-1 max-w-[140px]" />
+          <span id="ai-initial-confidence-val" class="font-mono font-bold text-[#f3d98b] w-8">70%</span>
+        </div>
+      </div>
+
+      <div id="ai-starters-bar" class="px-3.5 py-1.5 border-b border-white/10 bg-[#0d1220] flex gap-1.5 overflow-x-auto custom-scroll flex-shrink-0">
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#162036] hover:bg-[#1f2e4d] border border-sky-400/35 text-[11px] text-sky-200 cursor-pointer" data-prompt="Theo tôi, biết điều đúng là đủ để làm điều đúng; người làm sai chỉ vì chưa hiểu thấu đáo.">Biết đúng có đủ?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#162036] hover:bg-[#1f2e4d] border border-sky-400/35 text-[11px] text-sky-200 cursor-pointer" data-prompt="Trong một xã hội dân chủ, phán quyết của đa số chính là chuẩn mực hợp lý nhất của công lý.">Đa số = Công lý?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#162036] hover:bg-[#1f2e4d] border border-sky-400/35 text-[11px] text-sky-200 cursor-pointer" data-prompt="Socrates nên trốn ngục vì bản án kết tội ông là bất công; tuân thủ bản án sai không phải công lý.">Có nên trốn ngục?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#162036] hover:bg-[#1f2e4d] border border-sky-400/35 text-[11px] text-sky-200 cursor-pointer" data-prompt="Đạo đức đúng vì thần linh yêu thích nó, nên ý muốn của thần là thước đo cuối cùng.">Thần linh quyết định?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#162036] hover:bg-[#1f2e4d] border border-sky-400/35 text-[11px] text-sky-200 cursor-pointer" data-prompt="Bổn phận với gia đình quan trọng hơn mọi nguyên tắc trừu tượng về công lý.">Gia đình hay nguyên tắc?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#162036] hover:bg-[#1f2e4d] border border-sky-400/35 text-[11px] text-sky-200 cursor-pointer" data-prompt="Can đảm nghĩa là không sợ bất cứ điều gì, kể cả cái chết.">Can đảm là gì?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#162036] hover:bg-[#1f2e4d] border border-sky-400/35 text-[11px] text-sky-200 cursor-pointer" data-prompt="Tự do tư tưởng cần bị giới hạn nếu nó làm lung lay sự đồng thuận và ổn định của cộng đồng.">Giới hạn tự do tư tưởng?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#1c1a36] hover:bg-[#2a2652] border border-purple-400/40 text-[11px] text-purple-200 cursor-pointer" data-prompt="Công lý thực chất chỉ là lợi ích của kẻ mạnh hơn; luật pháp luôn do phe cầm quyền viết ra để bảo vệ lợi ích của họ.">Thrasymachus: Kẻ mạnh = Công lý?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#142530] hover:bg-[#1c3545] border border-emerald-400/35 text-[11px] text-emerald-200 cursor-pointer" data-prompt="Khi một hệ thống AI đưa ra quyết định gây thiệt hại, lỗi hoàn toàn thuộc về người dùng cuối chứ không phải người thiết kế hay đơn vị triển khai.">Hiện đại: Trách nhiệm AI?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#142530] hover:bg-[#1c3545] border border-emerald-400/35 text-[11px] text-emerald-200 cursor-pointer" data-prompt="Để bảo vệ cộng đồng khỏi tin giả, cơ quan có thẩm quyền nên được toàn quyền gỡ bỏ mọi phát ngôn bị cho là sai lệch mà không cần tranh luận công khai.">Hiện đại: Tin giả &amp; Kiểm duyệt?</button>
+        <button type="button" class="ai-starter flex-shrink-0 px-2.5 py-1 rounded-lg bg-[#142530] hover:bg-[#1c3545] border border-emerald-400/35 text-[11px] text-emerald-200 cursor-pointer" data-prompt="Người không làm gì sai thì không cần lo lắng về quyền riêng tư; giám sát toàn diện luôn chính đáng nếu giúp tăng an ninh.">Hiện đại: Riêng tư vs. An ninh?</button>
+      </div>
+
+      <div id="ai-chat-feed" role="log" aria-live="polite" aria-label="Hội thoại với Socrates" class="flex-1 min-h-[120px] ios-scroll p-3 space-y-2.5 custom-scroll"></div>
+
+      <!-- Thanh Điều chỉnh nhận thức (Chỉ hiện ở Bước 7/7: REVISION) -->
+      <div id="ai-revision-bar" class="overlay-hidden px-3 py-2 border-t border-[#d4af37]/40 bg-[#121829] space-y-2 flex-shrink-0">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-[11px] text-[#f3d98b] font-semibold">Bước 7/7 — Quyết định nhận thức của bạn (hệ thống không kết luận thay):</span>
+          <div class="flex items-center gap-1.5 text-[10px] text-slate-300">
+            <label for="ai-final-confidence">Tin tưởng:</label>
+            <span id="ai-rev-conf-compare" class="font-mono text-[#f3d98b] font-bold">70% → 70%</span>
+            <input id="ai-final-confidence" type="range" min="0" max="100" step="5" value="70" class="athens-slider w-24" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-rev="keep" class="ai-rev-btn px-2.5 py-1.5 rounded-lg bg-[#1c2640] hover:bg-[#283659] border border-sky-400/45 text-xs text-sky-200 cursor-pointer">Giữ nguyên luận đề</button>
+          <button type="button" data-rev="revise" class="ai-rev-btn px-2.5 py-1.5 rounded-lg bg-[#1c2640] hover:bg-[#283659] border border-emerald-400/45 text-xs text-emerald-200 cursor-pointer">Sửa đổi / tinh chỉnh</button>
+          <button type="button" data-rev="abandon" class="ai-rev-btn px-2.5 py-1.5 rounded-lg bg-[#1c2640] hover:bg-[#283659] border border-rose-400/45 text-xs text-rose-200 cursor-pointer">Từ bỏ luận đề</button>
+          <button type="button" data-rev="aporia" class="ai-rev-btn px-2.5 py-1.5 rounded-lg bg-[#1c2640] hover:bg-[#283659] border border-amber-400/45 text-xs text-amber-200 cursor-pointer">Tạm hoãn (Aporia)</button>
+        </div>
+      </div>
+
+      <form id="ai-form" class="flex-shrink-0 p-3 border-t border-white/10 bg-[#0b0e17] flex items-end gap-2">
+        <label for="ai-input" class="sr-only">Nhập câu trả lời cho bước Elenchus hiện tại</label>
+        <textarea id="ai-input" rows="2" maxlength="2000" placeholder="Nhập câu trả lời cho bước hiện tại... (Ctrl+Enter để gửi)" class="flex-1 resize-none rounded-xl bg-[#141c2f] border border-sky-400/40 focus:border-[#d4af37] focus:outline-none px-3 py-2 text-xs sm:text-sm text-[#f7f3e8] placeholder:text-slate-400"></textarea>
+        <button id="ai-send-btn" type="submit" class="touch-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-50">Gửi ▶</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ==================== 7B. CHẾ ĐỘ ĐẢO VAI — REVERSE ELENCHUS (TỐI ƯU CUỘN MOBILE) ==================== -->
+  <div id="modal-reverse" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal flex items-center justify-center bg-black/86 p-2 sm:p-5 safe-top-pad safe-bottom-pad safe-x-pad" role="dialog" aria-modal="true" aria-labelledby="reverse-modal-title">
+    <div class="w-full max-w-3xl h-full max-h-[94dvh] bg-[#101626] border-2 border-purple-400/60 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex-shrink-0 px-3 sm:px-4 py-2 border-b border-purple-400/35 bg-[#0b0e17] flex items-center justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <h3 id="reverse-modal-title" class="font-cinzel font-bold text-sm sm:text-base text-[#f3d98b] truncate">🎭 Chế Độ Đảo Vai (Bạn Chất Vấn)</h3>
+        </div>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button type="button" id="btn-reverse-copy" title="Sao chép phiên Đảo Vai &amp; phản chiếu" aria-label="Sao chép phiên Đảo Vai" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-[#f3d98b] cursor-pointer">📋</button>
+          <button type="button" id="btn-reverse-reset" title="Làm lại tình huống này" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-slate-200 cursor-pointer">↺</button>
+          <button type="button" id="close-reverse" aria-label="Đóng chế độ Đảo Vai" class="px-2 py-1.5 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Thanh chọn nhân vật đối thoại (4 tình huống) -->
+      <div id="reverse-scenario-strip" role="tablist" aria-label="Chọn nhân vật để chất vấn" class="flex-shrink-0 px-3 py-1.5 border-b border-white/10 bg-[#0d1220] flex items-center gap-1.5 overflow-x-auto custom-scroll text-xs"></div>
+
+      <!-- Vùng cuộn thống nhất cho mobile: Bối cảnh + Luồng đối thoại + 4 lựa chọn A/B/C/D -->
+      <div id="reverse-scroll-body" class="flex-1 min-h-0 ios-scroll custom-scroll flex flex-col">
+        <div id="reverse-header-card" class="flex-shrink-0 px-3.5 py-2.5 border-b border-purple-400/25 bg-[#12192c] text-xs space-y-1.5"></div>
+        <div id="reverse-feed" role="log" aria-live="polite" aria-label="Đối thoại Chế độ Đảo Vai" class="p-3.5 space-y-3"></div>
+        <div id="reverse-controls" class="px-3.5 pb-4 pt-2 border-t border-purple-400/25 bg-[#0e1424]/80">
+          <div class="text-[10.5px] uppercase tracking-wider font-bold text-purple-300 mb-2">Chọn 1 câu hỏi gợi ý (hoặc tự viết ở ô dưới cùng):</div>
+          <div id="reverse-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Chỉ ghim ô nhập câu hỏi tự viết ở đáy -->
+      <form id="reverse-custom-form" class="flex-shrink-0 p-2.5 border-t border-purple-400/35 bg-[#0b0e17] flex items-end gap-2">
+        <label for="reverse-custom-input" class="sr-only">Hoặc tự viết câu hỏi Elenchus của bạn cho nhân vật</label>
+        <textarea id="reverse-custom-input" rows="1" maxlength="600" placeholder="Hoặc tự viết câu hỏi khai mở của riêng bạn..." class="flex-1 resize-none rounded-xl bg-[#141c2f] border border-purple-400/45 focus:border-[#d4af37] focus:outline-none px-3 py-2 text-xs sm:text-sm text-[#f7f3e8] placeholder:text-slate-400"></textarea>
+        <button id="reverse-send-btn" type="submit" class="touch-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white font-bold text-xs sm:text-sm cursor-pointer flex-shrink-0">Hỏi ▶</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 8. BẢNG ĐIỀU KHIỂN NHẠC NỀN & ÂM THANH ==================== -->
+  <div id="modal-audio" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-audio flex items-center justify-center bg-black/82 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="audio-modal-title">
+    <div class="w-full max-w-md bg-[#121829] border-2 border-[#d4af37]/70 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-[#d4af37]/30 bg-[#0d1220] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="audio-eq-indicator" class="eq-paused flex items-end gap-[2px] h-4 w-4 flex-shrink-0" aria-hidden="true">
+            <span class="eq-bar w-[3px] h-full bg-[#d4af37] rounded-full" style="animation-delay:0s"></span>
+            <span class="eq-bar w-[3px] h-full bg-[#f3d98b] rounded-full" style="animation-delay:0.25s"></span>
+            <span class="eq-bar w-[3px] h-full bg-[#d4af37] rounded-full" style="animation-delay:0.5s"></span>
+          </div>
+          <div class="min-w-0">
+            <h3 id="audio-modal-title" class="font-cinzel font-bold text-sm sm:text-base text-[#f3d98b] truncate">🎵 Âm Thanh &amp; Nhạc Nền Athens</h3>
+            <p id="audio-scene-label" class="text-[11px] text-[#93c5fd] mt-0.5 truncate">Bối cảnh: Sẵn sàng phát sau tương tác</p>
+          </div>
+        </div>
+        <button type="button" id="close-audio" aria-label="Đóng bảng âm thanh" class="touch-btn px-3 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer flex-shrink-0">✕</button>
+      </div>
+
+      <div class="p-4 space-y-4 text-xs sm:text-sm">
+        <!-- Bật / Tắt Nhạc nền -->
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0b0e17] border border-white/10">
+          <div>
+            <div class="font-semibold text-[#f7f3e8]">Nhạc nền Ambient cổ đại</div>
+            <div class="text-[11px] text-slate-400">Đàn Lyre Hy Lạp, dây trầm &amp; piano tối giản</div>
+          </div>
+          <button type="button" id="btn-toggle-music" class="touch-btn px-4 rounded-xl bg-[#d4af37] text-[#0b0e17] font-bold text-xs cursor-pointer flex-shrink-0">Đang bật</button>
+        </div>
+
+        <!-- Thanh trượt âm lượng nhạc nền -->
+        <div class="p-3 rounded-xl bg-[#0b0e17] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="music-volume-slider" class="font-semibold text-[#f7f3e8]">Âm lượng nhạc nền</label>
+            <span id="music-volume-val" class="font-mono text-xs text-[#f3d98b] font-bold">20%</span>
+          </div>
+          <input id="music-volume-slider" type="range" min="0" max="100" step="1" value="20" class="athens-slider" />
+          <div class="flex justify-between text-[10px] text-slate-400">
+            <span>0% (Tĩnh lặng)</span>
+            <span>Khuyên dùng: 15–25%</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <!-- Bật / Tắt Hiệu ứng âm thanh (SFX) riêng -->
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0b0e17] border border-white/10">
+          <div>
+            <div class="font-semibold text-[#f7f3e8]">Âm thanh hiệu ứng (SFX)</div>
+            <div class="text-[11px] text-slate-400">Nhịp gõ thoại, tiếng gõ chuyển cảnh <span class="text-pink-300">[FICTION — tòa cổ không dùng búa]</span>, tiếng khán đài, tiếng bỏ phiếu</div>
+          </div>
+          <button type="button" id="btn-toggle-sfx" class="touch-btn px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer flex-shrink-0">Đang bật</button>
+        </div>
+
+        <!-- Chọn bảng màu cổ điển (Nghệ thuật phối màu 60-30-10) -->
+        <div class="p-3 rounded-xl bg-[#0b0e17] border border-white/10 space-y-2">
+          <div class="font-semibold text-[#f7f3e8]">Bảng màu nghệ thuật cổ điển</div>
+          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <button type="button" data-pick-theme="acropolis" class="theme-pick-btn py-2 px-2 rounded-lg bg-[#121a2d] border border-[#d9b154] text-[#f4dc96] font-bold cursor-pointer">🌙 Acropolis</button>
+            <button type="button" data-pick-theme="terracotta" class="theme-pick-btn py-2 px-2 rounded-lg bg-[#211512] border border-orange-400/40 text-orange-200 cursor-pointer">🏺 Gốm Đỏ</button>
+            <button type="button" data-pick-theme="olive" class="theme-pick-btn py-2 px-2 rounded-lg bg-[#10211d] border border-emerald-400/40 text-emerald-200 cursor-pointer">🌿 Ô-liu Cổ</button>
+          </div>
+        </div>
+
+        <!-- Nguồn nhạc nền minh bạch & tùy chọn nạp file nhạc -->
+        <div class="p-3 rounded-xl bg-[#0b0e17] border border-[#d4af37]/25 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-[#f3d98b]">Nguồn nhạc nền hiện tại</span>
+            <span id="audio-source-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40">Web Audio API (Lyre &amp; Dây)</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Ứng dụng tổng hợp nhạc nền trực tiếp bằng <strong>Web Audio API</strong> (đàn Lyre điệu thức Hy Lạp cổ, dây trầm &amp; ambient, chạy ngoại tuyến). Bạn cũng có thể nạp file nhạc có giấy phép (<code>.mp3</code>, <code>.ogg</code>, <code>.wav</code>, dưới 30MB) từ máy để dùng thay thế:
+          </p>
+          <div id="audio-file-error" class="overlay-hidden text-[11px] text-rose-300"></div>
+          <div class="flex items-center gap-2 pt-0.5">
+            <label for="audio-file-input" class="touch-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#162036] hover:bg-[#1f2e4d] border border-[#d4af37]/40 text-[11px] font-semibold text-[#f3d98b] cursor-pointer">
+              <span>📂 Chọn file nhạc nền (.mp3/.ogg)</span>
+            </label>
+            <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
+            <button type="button" id="btn-clear-custom-audio" class="overlay-hidden touch-btn px-3 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] text-slate-200 cursor-pointer">Dùng Lyre</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8B. MODAL HỒ SƠ NGUỒN & NGUYÊN TẮC SỬ LIỆU (ATHENS 4.0) ==================== -->
+  <div id="modal-sources" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal flex items-center justify-center bg-black/86 p-3 sm:p-5 safe-top-pad safe-bottom-pad" role="dialog" aria-modal="true" aria-labelledby="sources-modal-title">
+    <div class="w-full max-w-4xl h-full max-h-[92dvh] bg-[#121829] border-2 border-cyan-400/55 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex-shrink-0 px-4 py-3 border-b border-cyan-400/30 bg-[#0b0e17] space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.2em] text-cyan-300 font-bold">ATHENS 5.1 · Academic Integrity</div>
+            <h3 id="sources-modal-title" class="font-cinzel font-bold text-base sm:text-lg text-[#f3d98b]">📚 Hồ Sơ Nguồn, 7 Nhãn Học Thuật &amp; Nguyên Tắc Sử Liệu</h3>
+          </div>
+          <button type="button" id="close-sources" aria-label="Đóng hồ sơ nguồn" class="touch-btn px-3 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-0.5 text-xs">
+          <button type="button" data-src-tab="labels" class="src-tab-btn px-3 py-1.5 rounded-lg bg-[#d4af37] text-[#0b0e17] font-bold cursor-pointer flex-shrink-0">7 Nhãn Học Thuật</button>
+          <button type="button" data-src-tab="catalog" class="src-tab-btn px-3 py-1.5 rounded-lg bg-[#1a243d] text-[#cbd5e1] border border-white/10 font-semibold cursor-pointer flex-shrink-0">Danh Mục Nguồn (<span id="sources-total-count">0</span>)</button>
+          <button type="button" data-src-tab="principles" class="src-tab-btn px-3 py-1.5 rounded-lg bg-[#1a243d] text-[#cbd5e1] border border-white/10 font-semibold cursor-pointer flex-shrink-0">Nguyên Tắc Sử Liệu &amp; Tranh Luận</button>
+        </div>
+      </div>
+
+      <div id="sources-tab-labels" class="flex-1 min-h-0 ios-scroll custom-scroll p-4 space-y-2.5"></div>
+
+      <div id="sources-tab-catalog" class="overlay-hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+        <div id="sources-cat-filters" class="flex-shrink-0 px-4 py-2 border-b border-white/10 bg-[#0d1220] flex items-center gap-1.5 overflow-x-auto custom-scroll text-[11px]">
+          <button type="button" data-src-cat="all" class="src-cat-btn px-2.5 py-1 rounded-full bg-cyan-400 text-[#0b0e17] font-bold cursor-pointer flex-shrink-0">Tất cả</button>
+          <button type="button" data-src-cat="plato" class="src-cat-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-cyan-200 border border-cyan-400/30 cursor-pointer flex-shrink-0">1. Plato</button>
+          <button type="button" data-src-cat="xenophon" class="src-cat-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-emerald-200 border border-emerald-400/30 cursor-pointer flex-shrink-0">2. Xenophon</button>
+          <button type="button" data-src-cat="aristotle" class="src-cat-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-amber-200 border border-amber-400/30 cursor-pointer flex-shrink-0">3. Aristotle</button>
+          <button type="button" data-src-cat="ancient_other" class="src-cat-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-purple-200 border border-purple-400/30 cursor-pointer flex-shrink-0">4. Nguồn cổ khác</button>
+          <button type="button" data-src-cat="modern" class="src-cat-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-blue-200 border border-blue-400/30 cursor-pointer flex-shrink-0">5. Nghiên cứu hiện đại</button>
+          <button type="button" data-src-cat="galileo" class="src-cat-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-amber-200 border border-amber-400/30 cursor-pointer flex-shrink-0">6. Galileo (1633)</button>
+          <button type="button" data-src-cat="antigone" class="src-cat-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-purple-200 border border-purple-400/30 cursor-pointer flex-shrink-0">7. Antigone</button>
+          <button type="button" data-src-cat="ai_ethics" class="src-cat-btn px-2.5 py-1 rounded-full bg-[#1a243d] text-sky-200 border border-sky-400/30 cursor-pointer flex-shrink-0">8. Đạo đức AI</button>
+        </div>
+        <div id="sources-catalog-list" class="flex-1 min-h-0 ios-scroll custom-scroll p-4 space-y-3"></div>
+      </div>
+
+      <div id="sources-tab-principles" class="overlay-hidden flex-1 min-h-0 ios-scroll custom-scroll p-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 8C. TRÌNH KIỂM CHỨNG HỌC THUẬT (ACADEMIC INSPECTOR) ==================== -->
+  <div id="modal-inspector" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-inspector flex items-center justify-center bg-black/84 backdrop-blur-sm p-3 sm:p-5 safe-top-pad safe-bottom-pad" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+    <div class="w-full max-w-2xl max-h-[90dvh] bg-[#121829] border-2 border-[#d4af37]/75 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex-shrink-0 px-4 py-3 border-b border-[#d4af37]/30 bg-[#0b0e17] flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.18em] text-[#f3d98b] font-bold">Kiểm Chứng Học Thuật · Academic Inspector</div>
+          <h3 id="inspector-title" class="font-cinzel font-bold text-sm sm:text-base text-[#f7f3e8] truncate">Giải thích nhãn &amp; Nguồn tư liệu</h3>
+        </div>
+        <button type="button" id="close-inspector" aria-label="Đóng bảng kiểm chứng" class="touch-btn px-3 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer flex-shrink-0">✕</button>
+      </div>
+      <div id="inspector-body" class="flex-1 min-h-0 ios-scroll custom-scroll p-4 space-y-3.5 text-xs sm:text-sm"></div>
+      <div class="flex-shrink-0 px-4 py-2.5 border-t border-white/10 bg-[#0b0e17] flex items-center justify-between gap-2">
+        <button id="btn-inspector-open-catalog" type="button" class="text-xs font-semibold text-cyan-300 hover:text-cyan-200 underline cursor-pointer">📚 Mở toàn bộ Danh mục Nguồn &amp; Nguyên tắc</button>
+        <button id="btn-inspector-ok" type="button" class="touch-btn px-4 py-1.5 rounded-xl bg-[#d4af37] hover:bg-[#e5c258] text-[#0b0e17] font-bold text-xs cursor-pointer">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vùng thông báo riêng cho Screen Reader (VoiceOver / NVDA) -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== 8D. MODAL XÁC NHẬN TRONG TRANG (THAY WINDOW.CONFIRM) ==================== -->
+
+  <!-- ==================== MODAL XUẤT THẺ TƯ DUY SOCRATIC (CANVAS 2D PNG) ==================== -->
+  <div id="modal-card" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal flex items-center justify-center bg-black/88 p-2.5 sm:p-5 safe-top-pad safe-bottom-pad safe-x-pad" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+    <div class="w-full max-w-2xl max-h-[94dvh] bg-[#101626] border-2 border-[#d4af37]/70 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex-shrink-0 px-4 py-3 border-b border-[#d4af37]/30 bg-[#0b0e17] flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.2em] text-[#f3d98b] font-bold">ATHENS Studio · Shareable Thinking Card</div>
+          <h3 id="card-modal-title" class="font-cinzel text-sm sm:text-base font-bold text-[#f7f3e8] truncate">🖼️ Xưởng Xuất Thẻ Tư Duy Socratic</h3>
+        </div>
+        <button type="button" id="close-card" aria-label="Đóng" class="touch-btn px-3 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex-1 min-h-0 ios-scroll custom-scroll p-3.5 sm:p-5 space-y-3.5">
+        <!-- Tùy chỉnh tỷ lệ & bảng màu -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-2.5 rounded-xl bg-[#0b0e17] border border-white/10 space-y-1.5">
+            <div class="text-[10px] uppercase tracking-wider text-[#f3d98b] font-bold">Tỷ lệ ảnh PNG</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-card-ratio="story" class="card-ratio-btn py-2 px-2 rounded-lg bg-[#d4af37] text-[#0b0e17] font-bold text-xs cursor-pointer">📱 Story 9:16</button>
+              <button type="button" data-card-ratio="square" class="card-ratio-btn py-2 px-2 rounded-lg bg-[#141c2f] text-[#cbd5e1] border border-white/15 font-semibold text-xs cursor-pointer">⬜ Vuông 1:1</button>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#0b0e17] border border-white/10 space-y-1.5">
+            <div class="text-[10px] uppercase tracking-wider text-[#f3d98b] font-bold">Bảng màu thẻ</div>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" data-card-theme="acropolis" class="card-theme-btn py-2 px-1.5 rounded-lg bg-[#121a2d] border border-[#d9b154] text-[#f4dc96] text-[11px] font-bold cursor-pointer">🌙 Acropolis</button>
+              <button type="button" data-card-theme="terracotta" class="card-theme-btn py-2 px-1.5 rounded-lg bg-[#1b110d] border border-white/15 text-[#f2be9b] text-[11px] font-semibold cursor-pointer">🏺 Gốm Đỏ</button>
+              <button type="button" data-card-theme="olive" class="card-theme-btn py-2 px-1.5 rounded-lg bg-[#101e19] border border-white/15 text-[#c8e0d1] text-[11px] font-semibold cursor-pointer">🌿 Ô-liu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tên & Câu nói tùy chỉnh -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="card-author-input" class="block text-[11px] font-semibold text-[#f3d98b] mb-1">Tên hiển thị trên thẻ (tùy chọn)</label>
+            <input id="card-author-input" type="text" maxlength="36" placeholder="Công dân Athens" class="w-full px-3 py-2 rounded-xl bg-[#0b0e17] border border-white/15 focus:border-[#d4af37] outline-none text-xs text-[#f7f3e8]" />
+          </div>
+          <div>
+            <label for="card-quote-input" class="block text-[11px] font-semibold text-[#f3d98b] mb-1">Luận đề / Câu hỏi nổi bật trên thẻ</label>
+            <input id="card-quote-input" type="text" maxlength="160" placeholder="Tự động lấy từ câu hỏi Hồi V hoặc Elenchus..." class="w-full px-3 py-2 rounded-xl bg-[#0b0e17] border border-white/15 focus:border-[#d4af37] outline-none text-xs text-[#f7f3e8]" />
+          </div>
+        </div>
+
+        <!-- Khung xem trước ảnh PNG thực -->
+        <div class="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#070a12] border border-[#d4af37]/30">
+          <img id="card-preview-img" alt="Xem trước Thẻ Tư Duy Socratic" class="max-h-[46dvh] w-auto max-w-full rounded-xl shadow-2xl border border-[#d4af37]/40 object-contain" />
+          <p class="mt-2 text-[11px] text-slate-400 text-center leading-relaxed">
+            💡 Mẹo trên iPhone: Bấm <strong>Chia sẻ / Lưu vào Ảnh</strong> bên dưới, hoặc <strong>nhấn giữ trực tiếp lên ảnh</strong> để chọn <em>Lưu vào Ảnh</em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex-shrink-0 px-4 py-3 border-t border-[#d4af37]/30 bg-[#0b0e17] flex flex-wrap items-center justify-center gap-2">
+        <button type="button" id="btn-card-share" class="touch-btn flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#c49936] via-[#e6c36a] to-[#b58627] text-[#0b0e17] font-extrabold text-xs sm:text-sm shadow-lg cursor-pointer">📤 Chia sẻ / Lưu vào Ảnh</button>
+        <button type="button" id="btn-card-download" class="touch-btn px-4 py-2.5 rounded-xl bg-[#1c2640] hover:bg-[#283659] border border-[#d4af37]/55 text-[#f3d98b] font-bold text-xs sm:text-sm cursor-pointer">⬇️ Tải PNG</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== MODAL CÀI ĐẶT PWA (CHẠY OFFLINE NHƯ APP GỐC) ==================== -->
+  <div id="modal-pwa" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal flex items-center justify-center bg-black/88 p-3 sm:p-5 safe-top-pad safe-bottom-pad safe-x-pad" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+    <div class="w-full max-w-md bg-[#101626] border-2 border-emerald-400/55 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-emerald-400/30 bg-[#0b0e17] flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-emerald-300 font-bold">PWA · Offline-Ready Build</div>
+          <h3 id="pwa-modal-title" class="font-cinzel text-sm sm:text-base font-bold text-[#f7f3e8]">📲 Cài ATHENS 399 Như App Gốc</h3>
+        </div>
+        <button type="button" id="close-pwa" aria-label="Đóng" class="touch-btn px-3 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs sm:text-sm text-[#e2e8f0] leading-relaxed">
+        <div id="pwa-status-pill" class="px-3 py-2 rounded-xl bg-emerald-950/45 border border-emerald-400/40 text-emerald-200 text-xs">
+          ⚡ CSS đã biên dịch tĩnh (không phụ thuộc Tailwind CDN) · Sẵn sàng lưu đệm chạy Offline.
+        </div>
+        <div class="p-3 rounded-xl bg-[#0b0e17] border border-white/10 space-y-1.5">
+          <div class="font-bold text-[#f3d98b] text-xs uppercase tracking-wider">Cách cài trên iPhone (Safari)</div>
+          <ol class="list-decimal list-inside space-y-1 text-xs text-slate-300">
+            <li>Mở link web bằng <strong>Safari</strong> trên iPhone.</li>
+            <li>Bấm nút <strong>Chia sẻ (□↑)</strong> ở thanh công cụ dưới cùng.</li>
+            <li>Cuộn xuống chọn <strong>Thêm vào Màn hình chính</strong> → bấm <strong>Thêm</strong>.</li>
+          </ol>
+        </div>
+        <div class="p-3 rounded-xl bg-[#0b0e17] border border-white/10 space-y-1.5">
+          <div class="font-bold text-[#f3d98b] text-xs uppercase tracking-wider">Trên Android / Chrome máy tính</div>
+          <p class="text-xs text-slate-300">Bấm nút <strong>Cài đặt ngay</strong> bên dưới (hoặc biểu tượng cài đặt trên thanh địa chỉ trình duyệt).</p>
+        </div>
+      </div>
+      <div class="px-4 py-3 border-t border-white/10 bg-[#0b0e17] flex justify-end gap-2">
+        <button type="button" id="btn-pwa-native-install" class="overlay-hidden touch-btn px-4 py-2 rounded-xl bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] font-bold text-xs cursor-pointer">📲 Cài đặt ngay</button>
+        <button type="button" id="btn-pwa-ok" class="touch-btn px-4 py-2 rounded-xl bg-[#1c2640] hover:bg-[#283659] border border-[#d4af37]/50 text-[#f3d98b] font-semibold text-xs cursor-pointer">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== MODAL TÀI KHOẢN CLOUD (SUPABASE AUTH + RBAC + PROXY AI TÙY CHỌN) ==================== -->
+  <div id="modal-account" class="overlay-hidden fixed inset-0 h-[100dvh] w-full layer-modal flex items-center justify-center bg-black/88 p-3 sm:p-5 safe-top-pad safe-bottom-pad safe-x-pad" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+    <div class="w-full max-w-lg max-h-[92dvh] bg-[#101626] border-2 border-sky-400/55 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex-shrink-0 px-4 py-3 border-b border-sky-400/30 bg-[#0b0e17] flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.2em] text-sky-300 font-bold">Supabase Auth (RLS) · Đồng Bộ Đa Thiết Bị &amp; Sao Lưu JSON</div>
+          <h3 id="account-modal-title" class="font-cinzel text-sm sm:text-base font-bold text-[#f7f3e8] truncate">🔐 Tài Khoản Cloud &amp; Sao Lưu Dữ Liệu</h3>
+        </div>
+        <button type="button" id="close-account" aria-label="Đóng" class="touch-btn px-3 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex-1 min-h-0 ios-scroll custom-scroll p-4 space-y-3.5 text-xs text-[#e2e8f0]">
+        <!-- Trạng thái phiên đăng nhập -->
+        <div id="cloud-auth-status" class="p-3 rounded-xl bg-[#0b0e17] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[#f3d98b]">Trạng thái Cloud</span>
+            <span id="cloud-role-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-bold">Khách (Offline)</span>
+          </div>
+          <p id="cloud-user-desc" class="text-[11px] text-slate-400 leading-relaxed">
+            Chưa kết nối Supabase. Bạn vẫn học và lưu tiến trình cục bộ (hoặc xuất tệp JSON) hoàn toàn bình thường; kết nối Supabase để đồng bộ đa thiết bị chuẩn RLS.
+          </p>
+        </div>
+
+        <!-- Khối đăng nhập / đăng ký Supabase -->
+        <div id="cloud-login-box" class="p-3 rounded-xl bg-[#0d1424] border border-sky-400/30 space-y-2.5">
+          <div class="font-bold text-sky-300 uppercase tracking-wider text-[11px]">Đăng nhập / Đăng ký (Supabase Auth)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="cloud-email" type="email" autocomplete="email" placeholder="Email của bạn" class="w-full px-3 py-2 rounded-lg bg-[#0b0e17] border border-white/15 focus:border-sky-400 outline-none text-xs text-[#f7f3e8]" />
+            <input id="cloud-pass" type="password" autocomplete="current-password" placeholder="Mật khẩu (tối thiểu 6 ký tự)" class="w-full px-3 py-2 rounded-lg bg-[#0b0e17] border border-white/15 focus:border-sky-400 outline-none text-xs text-[#f7f3e8]" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-cloud-signin" class="touch-btn flex-1 px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs cursor-pointer">Đăng nhập</button>
+            <button type="button" id="btn-cloud-signup" class="touch-btn flex-1 px-3 py-2 rounded-lg bg-[#1c2640] hover:bg-[#283659] border border-sky-400/45 text-sky-200 font-semibold text-xs cursor-pointer">Đăng ký mới</button>
+          </div>
+        </div>
+
+        <!-- Khối đã đăng nhập: Đồng bộ Cloud + Bảng Admin (chỉ hiện nếu role = admin/teacher) -->
+        <div id="cloud-signedin-box" class="overlay-hidden p-3 rounded-xl bg-emerald-950/35 border border-emerald-400/40 space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-cloud-push" class="touch-btn flex-1 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">☁️ Lưu lên Cloud</button>
+            <button type="button" id="btn-cloud-pull" class="touch-btn flex-1 px-3 py-2 rounded-lg bg-[#1c2640] hover:bg-[#283659] border border-emerald-400/45 text-emerald-200 font-semibold text-xs cursor-pointer">⬇️ Tải từ Cloud</button>
+            <button type="button" id="btn-cloud-signout" class="touch-btn px-3 py-2 rounded-lg bg-rose-950/60 hover:bg-rose-900/75 border border-rose-400/45 text-rose-200 font-semibold text-xs cursor-pointer">Đăng xuất</button>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[#0b0e17] border border-white/10 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-emerald-300">📱 Đồng bộ đa thiết bị</span>
+              <span id="cloud-device-id-pill" class="font-mono text-[10px] text-slate-400"></span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+              <input id="cfg-device-name" type="text" maxlength="40" placeholder="Tên thiết bị (VD: Laptop cá nhân)" class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#121829] border border-white/15 focus:border-emerald-400 outline-none text-xs text-[#f7f3e8]" />
+              <label class="inline-flex items-center gap-1.5 text-slate-200 cursor-pointer select-none">
+                <input id="cfg-auto-sync" type="checkbox" class="accent-emerald-500 cursor-pointer" />
+                <span>Tự động đồng bộ</span>
+              </label>
+            </div>
+            <div id="cloud-last-sync-note" class="text-[10px] text-slate-400">Chưa có mốc đồng bộ nào trong phiên này.</div>
+            <div id="cloud-autosync-error-box" class="overlay-hidden p-2 rounded-lg bg-rose-950/60 border border-rose-400/45 text-[11px] text-rose-100 space-y-1.5">
+              <div id="cloud-autosync-error-text" class="leading-relaxed"></div>
+              <button type="button" id="btn-cloud-retry-sync" class="px-2.5 py-1 rounded-md bg-rose-700 hover:bg-rose-600 text-white font-semibold text-[10.5px] cursor-pointer">🔄 Thử đồng bộ lại ngay</button>
+            </div>
+            <div class="pt-1.5 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[10px] text-slate-400">Xóa bản lưu Cloud không làm mất tiến trình cục bộ trên máy này.</span>
+              <button type="button" id="btn-cloud-delete" class="px-2.5 py-1 rounded-md bg-rose-950/70 hover:bg-rose-900 border border-rose-400/45 text-rose-200 font-semibold text-[10.5px] cursor-pointer">🗑️ Xóa lịch sử Cloud</button>
+            </div>
+          </div>
+          <div id="cloud-admin-panel" class="overlay-hidden p-2.5 rounded-lg bg-[#0b0e17] border border-[#d4af37]/55 space-y-1.5">
+            <div class="text-[11px] font-bold text-[#f3d98b]">👑 Quyền Quản Trị Đã Xác Thực (Supabase RLS)</div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">Tài khoản của bạn được cấp quyền <strong>Admin / Giáo viên</strong> từ cơ sở dữ liệu Supabase — không ai có thể tự mở quyền này bằng mẹo giao diện.</p>
+          </div>
+        </div>
+
+        <!-- Sao lưu & Khôi phục JSON cục bộ (Offline — không cần tài khoản Cloud) -->
+        <div id="local-json-backup-box" class="p-3 rounded-xl bg-[#0d1424] border border-[#d4af37]/40 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[#f3d98b] uppercase tracking-wider text-[11px]">💾 Sao Lưu &amp; Khôi Phục JSON (Offline)</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#f3d98b] text-[10px] font-semibold">Chuẩn xác thực</span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Xuất toàn bộ tiến trình hành trình, Codex, phiên Elenchus, Đảo Vai và thiết lập cá nhân thành tệp <code>.json</code> để lưu trữ hoặc chuyển sang thiết bị khác. Khi nhập lại, hệ thống tự động kiểm tra và chuẩn hóa dữ liệu trước khi áp dụng.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-0.5">
+            <button type="button" id="btn-backup-export" class="touch-btn flex-1 px-3 py-2 rounded-lg bg-[#d4af37]/90 hover:bg-[#e5c258] text-[#0b0e17] font-bold text-xs cursor-pointer">⬇️ Xuất bản sao lưu JSON</button>
+            <button type="button" id="btn-backup-import" class="touch-btn flex-1 px-3 py-2 rounded-lg bg-[#1c2640] hover:bg-[#283659] border border-[#d4af37]/45 text-[#f3d98b] font-semibold text-xs cursor-pointer">⬆️ Nhập bản sao lưu JSON</button>
+            <input id="backup-file-input" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Cấu hình Endpoint Vercel & Supabase -->
+        <div class="p-3 rounded-xl bg-[#0b0e17] border border-white/10 space-y-2">
+          <div class="font-bold text-[#f3d98b] uppercase tracking-wider text-[11px]">Cấu hình Supabase Cloud &amp; Proxy AI (Tùy chọn)</div>
+          <div>
+            <label for="cfg-vercel-url" class="block text-[10px] text-slate-400 mb-1">URL Proxy AI tùy chọn (để trống nếu dùng trực tiếp trên GitHub Pages)</label>
+            <input id="cfg-vercel-url" type="url" placeholder="https://athens-399.vercel.app" class="w-full px-3 py-2 rounded-lg bg-[#121829] border border-white/15 focus:border-[#d4af37] outline-none text-xs text-[#f7f3e8]" />
+          </div>
+          <div>
+            <label for="cfg-sb-url" class="block text-[10px] text-slate-400 mb-1">Supabase Project URL</label>
+            <input id="cfg-sb-url" type="url" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 rounded-lg bg-[#121829] border border-white/15 focus:border-[#d4af37] outline-none text-xs text-[#f7f3e8]" />
+          </div>
+          <div>
+            <label for="cfg-sb-key" class="block text-[10px] text-slate-400 mb-1">Supabase Anon Public Key (an toàn phía trình duyệt nhờ RLS)</label>
+            <input id="cfg-sb-key" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full px-3 py-2 rounded-lg bg-[#121829] border border-white/15 focus:border-[#d4af37] outline-none text-xs text-[#f7f3e8]" />
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="btn-cfg-save" class="touch-btn flex-1 px-3 py-2 rounded-lg bg-gradient-to-r from-[#c49936] to-[#e6c36a] text-[#0b0e17] font-bold text-xs cursor-pointer">💾 Lưu cấu hình</button>
+            <button type="button" id="btn-cfg-test" class="touch-btn px-3 py-2 rounded-lg bg-[#1c2640] hover:bg-[#283659] border border-sky-400/45 text-sky-200 font-semibold text-xs cursor-pointer">🩺 Kiểm tra kết nối</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-confirm" class="overlay-hidden fixed inset-0 h-[100dvh] w-full flex items-center justify-center bg-black/86 backdrop-blur-sm p-4 safe-x-pad" style="z-index: 95;" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-body">
+    <div class="w-full max-w-md bg-[#141c2f] border-2 border-[#d4af37]/75 rounded-2xl p-5 shadow-2xl space-y-3">
+      <h3 id="confirm-modal-title" class="font-cinzel font-bold text-base text-[#f3d98b]">Xác nhận thao tác</h3>
+      <p id="confirm-modal-body" class="text-xs sm:text-sm text-[#e2e8f0] leading-relaxed whitespace-pre-line"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="btn-confirm-cancel" class="touch-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#cbd5e1] text-xs sm:text-sm cursor-pointer">Hủy bỏ</button>
+        <button type="button" id="btn-confirm-ok" class="touch-btn px-5 py-2 rounded-xl bg-[#d4af37] hover:bg-[#e5c258] text-[#0b0e17] font-bold text-xs sm:text-sm cursor-pointer">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 9. VÙNG THÔNG BÁO TOAST ĐỘC LẬP ==================== -->
+  <div id="toast-region" class="layer-toast" aria-live="polite" aria-atomic="true">
+    <div id="codex-toast" role="status" class="overlay-hidden toast-pill flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#141c2f]/96 border border-[#d4af37] text-[#fff4c9] text-xs font-medium shadow-2xl">
+      <button type="button" id="codex-toast-open" class="flex items-center gap-1.5 text-left cursor-pointer hover:underline">
+        <span>✨</span><span id="codex-toast-text"></span>
+      </button>
+      <button type="button" id="codex-toast-close" aria-label="Đóng thông báo" class="ml-1 px-1.5 py-0.5 rounded-full hover:bg-white/15 text-slate-300 cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE (PHILOSOPHICAL EXPERIENCE 3.1) ==================== -->
+  <script defer src="./src/data/sources_db.js"></script>
+  <script defer src="./src/data/codex_db.js"></script>
+  <script defer src="./src/data/socrates_acts.js"></script>
+  <script defer src="./src/data/reverse_scenarios.js"></script>
+  <script defer src="./src/data/cases_registry.js"></script>
+  <script defer src="./src/data/scenarios_library.js"></script>
+  <script defer src="./src/data/micro_drills.js"></script>
+  <script defer src="./src/engine/diagnostics.js"></script>
+  <script defer src="./src/engine/a11y_modal.js"></script>
+  <script defer src="./src/engine/progress_timeline.js"></script>
+  <script defer src="./src/engine/multi_device_sync.js"></script>
+  <script defer src="./src/engine/thinking_card.js"></script>
+  <script defer src="./src/engine/pwa_engine.js"></script>
+  <script defer src="./src/engine/open_share.js"></script>
+  <script defer src="./src/engine/cloud_backend.js"></script>
+  <script defer src="./src/app.js"></script>
+</body>
+</html>
